@@ -153,6 +153,8 @@
 
 /* ── 가입 보기 · 사용 상위 · 순위 창 (2026-11-27 · members_dashboard_devplan.md §6) ── */
 .mdash[data-view=join] .use-only,.mdash[data-view=use] .join-only{display:none}
+.mdash[data-view=ai] .use-only,.mdash[data-view=ai] .join-only,.mdash[data-view=ai] .member-only{display:none}
+.mdash:not([data-view=ai]) .ai-only{display:none}
 .mdash .charts.use-only{grid-template-columns:1.45fr 1.1fr .9fr 1.05fr}
 .mdash .kpis.k7{grid-template-columns:repeat(7,minmax(0,1fr))}
 .mdash .jdaily{width:100%;height:170px;display:block}
@@ -189,5 +191,56 @@
 .mdash .rbar i{display:block;height:100%;background:var(--accent)}
 .mdash .rankwin .foot{border:none;padding:0}
 
-@media (max-width:1100px){.mdash .kpis,.mdash .kpis.k7{grid-template-columns:repeat(4,minmax(0,1fr))}.mdash .charts,.mdash .charts.use-only{grid-template-columns:1fr}.mdash .drawer{width:100%}}
-@media (max-width:600px){.mdash .kpis,.mdash .kpis.k7,.mdash .kpis.rkk{grid-template-columns:repeat(2,minmax(0,1fr))}.mdash .search input{width:100%}}
+/* ── AI 사용량 (Free AI) 탭 (ai_cloud_gateway_devplan.md) ── */
+.mdash .ai-panel{display:flex;flex-direction:column;gap:14px}
+.mdash .ai-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--md-s2);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+.mdash .ai-bar .ai-title{font-size:13px;font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:6px}
+.mdash .ai-bar .ai-sub{font-size:12px;color:var(--text-mute)}
+.mdash .ai-bar label{font-size:12px;color:var(--text-dim);display:inline-flex;align-items:center;gap:6px}
+.mdash .ai-bar input[type=month]{background:var(--md-in);border:1px solid var(--border-strong);border-radius:8px;color:var(--text);font:12px var(--font-mono);padding:5px 8px;color-scheme:dark;outline:none}
+.mdash .ai-bar input[type=month]:focus{border-color:var(--accent)}
+.mdash .kpis.ai-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mdash .kpi.kdanger .v{color:var(--danger)}
+.mdash .kpi .bar i.warn{background:var(--warn)}
+.mdash .kpi .bar i.danger{background:var(--danger)}
+.mdash .ai-feat-list{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.mdash .ai-feat-row{display:flex;align-items:center;gap:6px;font-size:11px}
+.mdash .ai-feat-row .fn{width:80px;color:var(--text-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mdash .ai-feat-row .ftrack{flex:1;height:6px;background:var(--md-s3);border-radius:3px;overflow:hidden}
+.mdash .ai-feat-row .ftrack i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.mdash .ai-feat-row .fv{font-family:var(--font-mono);color:var(--text-dim);white-space:nowrap}
+.mdash .ai-status-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;font:700 14px var(--font-ui);margin-top:8px}
+.mdash .ai-status-badge.ok{background:var(--ok-soft);color:var(--ok);border:1px solid rgba(78,201,138,.35)}
+.mdash .ai-status-badge.stop{background:var(--danger-soft);color:var(--danger);border:1px solid rgba(224,108,108,.45)}
+.mdash .ai-tables{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mdash .ai-tcard{background:var(--md-s2);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;min-height:260px;max-height:420px;overflow:hidden}
+.mdash .ai-tcard h3{margin:0;padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--accent);display:flex;align-items:center;gap:8px}
+.mdash .ai-tcard h3 .note{font-weight:400;color:var(--text-mute)}
+.mdash .ai-tcard tbody tr{cursor:default}
+.mdash .ai-tcard tbody tr.clickable{cursor:pointer}
+.mdash .ai-tcard tbody tr.warn-row{background:rgba(224,179,65,.09)}
+.mdash .ai-tcard tbody tr.danger-row{background:rgba(224,108,108,.12)}
+.mdash .ai-pct{display:inline-flex;align-items:center;gap:6px}
+.mdash .ai-pbar{display:inline-block;width:64px;height:7px;background:var(--md-s3);border-radius:4px;overflow:hidden;vertical-align:middle}
+.mdash .ai-pbar i{display:block;height:100%;background:var(--accent)}
+.mdash .ai-pbar i.warn{background:var(--warn)}
+.mdash .ai-pbar i.danger{background:var(--danger)}
+.mdash .ai-pct .pv.warn{color:var(--warn);font-weight:700}
+.mdash .ai-pct .pv.danger{color:var(--danger);font-weight:700}
+.mdash .ai-limits{background:var(--md-s2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.mdash .ai-limits h3{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--accent);display:flex;align-items:center;gap:8px}
+.mdash .ai-limits h3 .note{font-weight:400;color:var(--text-mute)}
+.mdash .ai-form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mdash .ai-field{display:flex;flex-direction:column;gap:4px}
+.mdash .ai-field label{font-size:12px;color:var(--text-dim)}
+.mdash .ai-field input[type=number]{background:var(--md-in);border:1px solid var(--border-strong);border-radius:8px;color:var(--text);font:12px var(--font-mono);padding:7px 10px;outline:none;width:100%}
+.mdash .ai-field input[type=number]:focus{border-color:var(--accent)}
+.mdash .ai-field input[type=number]:disabled{opacity:.55;cursor:not-allowed}
+.mdash .ai-form-foot{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);flex-wrap:wrap}
+.mdash .ai-stop-chk{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--text-soft);cursor:pointer;padding:6px 10px;border:1px solid rgba(224,108,108,.35);border-radius:8px;background:rgba(224,108,108,.07)}
+.mdash .ai-stop-chk.on{border-color:var(--danger);background:var(--danger-soft);color:var(--danger);font-weight:700}
+.mdash .ai-save-msg{font-size:12px;color:var(--ok)}
+.mdash .ai-save-msg.err{color:var(--danger)}
+
+@media (max-width:1100px){.mdash .kpis,.mdash .kpis.k7,.mdash .kpis.ai-kpis,.mdash .ai-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mdash .charts,.mdash .charts.use-only,.mdash .ai-tables{grid-template-columns:1fr}.mdash .drawer{width:100%}}
+@media (max-width:600px){.mdash .kpis,.mdash .kpis.k7,.mdash .kpis.rkk,.mdash .kpis.ai-kpis,.mdash .ai-form-grid{grid-template-columns:1fr}.mdash .search input{width:100%}}

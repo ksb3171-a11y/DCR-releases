@@ -136,7 +136,7 @@ function enableAdminMode() {
 // 데이터는 admin_* RPC 로만 읽는다. 운영자 판정은 DB 함수 안에서 한다(화면 판정은 편의일 뿐이다).
 const AUTH_SCRIPT_SRC = (document.currentScript && document.currentScript.src) || location.href
 // 대시보드 파일을 고치면 이 값을 바꾼다 — 브라우저가 옛 파일을 계속 쓰지 않게(2026-11-27 실사고: 배포 뒤에도 화면 그대로)
-const MEMBERS_DASH_VER = '20261127b'
+const MEMBERS_DASH_VER = '20261201a'
 let _membersDashLoading = null
 
 function loadMembersDashboard() {

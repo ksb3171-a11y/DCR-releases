@@ -86,7 +86,30 @@
       rk_sess: '세션 수', rk_last: '최근 사용', rk_ver: '버전', rk_trend: '지난 기간 대비',
       rk_k_tot: '상위 30명 사용 시간', rk_k_totSub: '전체의 {p}%', rk_k_1: '1위', rk_k_days: '상위 평균 사용 일수',
       rk_k_live: '지금 사용 중', rk_k_liveSub: '상위 {n}명 중', rk_newUser: '신규', rk_empty: '이 기간 사용 기록이 없습니다',
-      rk_foot: '줄을 누르면 그 회원 상세 창이 열립니다 · 창 머리를 끌어 옮길 수 있습니다', usingNow: '● 사용 중'
+      rk_foot: '줄을 누르면 그 회원 상세 창이 열립니다 · 창 머리를 끌어 옮길 수 있습니다', usingNow: '● 사용 중',
+      // ── AI 사용량 (Free AI) 탭 ──
+      vAi: 'AI 사용량',
+      ai_title: 'AI 사용량 (Free AI)', ai_sub: 'OpenRouter 무료 게이트웨이 · 3중 한도 모니터링',
+      ai_month: '조회 월', ai_noMig: 'AI 사용량 마이그레이션 미적용 — Supabase SQL Editor 에서 AI 무료 게이트웨이 마이그레이션 SQL 을 적용한 뒤 새로고침하세요.',
+      ai_k_cost: '이번 달 총 비용', ai_k_capSub: '월 상한 {cap} 대비 {pct}% · ${usd}',
+      ai_k_calls: '총 호출 수 (최근 30일)', ai_k_callsSub: '최근 30일 누적 {krw} · ${usd}',
+      ai_k_feat: '기능별 호출 분포', ai_k_featNone: '호출 기록 없음',
+      ai_k_status: '현재 운영 상태', ai_st_ok: '정상 운영', ai_st_stop: '긴급 중지됨',
+      ai_k_limSub: '일 {d}회 · 월 {m}회 · 회사 {o}',
+      ai_f_chatbot: '챗봇 (chatbot)', ai_f_command: '명령 (command)', ai_f_reviewQuick: '빠른검토', ai_f_chatTitle: '제목요약',
+      ai_t_org: '고객사(회사)별 사용량', ai_t_orgNote: '{m} · 상한 80% 이상 경고 강조',
+      ai_t_user: '상위 사용자', ai_t_userNote: '{m} 기준',
+      ai_h_org: '회사명', ai_h_calls: '호출 수', ai_h_cost: '당월 금액', ai_h_pct: '월 상한 대비',
+      ai_h_uname: '이름', ai_h_uemail: '이메일', ai_h_uorg: '소속 회사',
+      ai_emptyOrg: '해당 월 고객사 사용 기록이 없습니다', ai_emptyUser: '해당 월 사용자 호출 기록이 없습니다',
+      ai_lim_title: '한도 & 비상 차단 설정', ai_lim_note: '저장 즉시 게이트웨이 서버에 반영됩니다',
+      ai_in_daily: '개인 일 한도 (회)', ai_in_monthly: '개인 월 한도 (회)',
+      ai_in_orgCap: '고객사당 월 상한 (원)', ai_in_globalCap: '운영사 전체 월 상한 (원)',
+      ai_in_stop: '긴급 중지 (모든 Free AI 호출 즉시 차단)',
+      ai_save: '설정 저장', ai_saving: '저장 중…', ai_saved: 'AI 한도 설정을 저장했습니다',
+      ai_invalid: '한도 값은 0 이상의 정수로 입력하세요',
+      ai_confirmStop: '긴급 중지를 켜면 모든 사용자의 Free AI 호출이 즉시 차단됩니다. 계속할까요?',
+      ai_won: '{n}원', ai_cnt: '{n}회'
     },
     en: {
       title: 'Members Dashboard', live: 'Live', updAgo: 'updated {n}s ago', loading: 'Loading…',
@@ -153,7 +176,30 @@
       rk_sess: 'Sessions', rk_last: 'Last used', rk_ver: 'Version', rk_trend: 'vs previous',
       rk_k_tot: 'Top 30 use time', rk_k_totSub: '{p}% of all', rk_k_1: '#1', rk_k_days: 'Avg days used (top)',
       rk_k_live: 'Using now', rk_k_liveSub: 'of top {n}', rk_newUser: 'new', rk_empty: 'No usage in this period',
-      rk_foot: 'Click a row to open that member · drag the window header to move it', usingNow: '● Using now'
+      rk_foot: 'Click a row to open that member · drag the window header to move it', usingNow: '● Using now',
+      // ── AI Usage (Free AI) tab ──
+      vAi: 'AI Usage',
+      ai_title: 'AI Usage (Free AI)', ai_sub: 'OpenRouter Free Gateway · 3-tier budget control',
+      ai_month: 'Month', ai_noMig: 'AI usage migration not applied — run the Free AI gateway migration SQL in Supabase SQL Editor, then refresh.',
+      ai_k_cost: 'Monthly cost', ai_k_capSub: '{pct}% of {cap} cap · ${usd}',
+      ai_k_calls: 'Total calls (last 30d)', ai_k_callsSub: '30d total {krw} · ${usd}',
+      ai_k_feat: 'Calls by feature', ai_k_featNone: 'No calls yet',
+      ai_k_status: 'Gateway status', ai_st_ok: 'Operational', ai_st_stop: 'Emergency stopped',
+      ai_k_limSub: 'Daily {d} · Monthly {m} · Org {o}',
+      ai_f_chatbot: 'chatbot', ai_f_command: 'command', ai_f_reviewQuick: 'reviewQuick', ai_f_chatTitle: 'chatTitle',
+      ai_t_org: 'Usage by company', ai_t_orgNote: '{m} · ≥80% highlighted',
+      ai_t_user: 'Top users', ai_t_userNote: 'Month {m}',
+      ai_h_org: 'Company', ai_h_calls: 'Calls', ai_h_cost: 'Monthly cost', ai_h_pct: 'vs Cap',
+      ai_h_uname: 'Name', ai_h_uemail: 'Email', ai_h_uorg: 'Company',
+      ai_emptyOrg: 'No company usage recorded for this month', ai_emptyUser: 'No user calls recorded for this month',
+      ai_lim_title: 'Limits & Emergency Stop', ai_lim_note: 'Applied immediately on the gateway server',
+      ai_in_daily: 'User daily limit (calls)', ai_in_monthly: 'User monthly limit (calls)',
+      ai_in_orgCap: 'Org monthly cap (KRW)', ai_in_globalCap: 'Global monthly cap (KRW)',
+      ai_in_stop: 'Emergency stop (immediately block all Free AI calls)',
+      ai_save: 'Save limits', ai_saving: 'Saving…', ai_saved: 'AI limits saved',
+      ai_invalid: 'Enter non-negative integers for all limits',
+      ai_confirmStop: 'Enabling emergency stop will immediately block all Free AI calls. Continue?',
+      ai_won: '₩{n}', ai_cnt: '{n}'
     }
   };
 
@@ -179,9 +225,19 @@
   var dayPick = null;   // { view: 'use'|'join', ago: n } — 막대를 누르면 그날 회원만 표에 남긴다
   // 사용 순위 창. seq = 늦게 온 옛 응답을 버리는 표식
   var rank = { open: false, days: 30, by: 'mins', data: null, err: null, seq: 0, loading: false, pos: null };
+  // AI 사용량 (Free AI) 상태
+  function curMonth() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
+  function newAiState() {
+    return {
+      month: curMonth(), summary: null, byOrg: null, errSummary: null, errOrg: null,
+      missingRpc: false, loading: false, saving: false, saveMsg: '', saveErr: false,
+      seq: 0, orgSeq: 0, loaded: false
+    };
+  }
+  var ai = newAiState();
 
   function readView() {
-    try { var v = window.localStorage.getItem(VIEW_KEY); return v === 'use' ? 'use' : 'join'; } catch (e) { return 'join'; }
+    try { var v = window.localStorage.getItem(VIEW_KEY); return (v === 'use' || v === 'ai') ? v : 'join'; } catch (e) { return 'join'; }
   }
   function saveView() { try { window.localStorage.setItem(VIEW_KEY, view); } catch (e) { /* 저장 못 해도 동작에는 무관 */ } }
 
@@ -345,17 +401,17 @@
         '<div class="hdr">' +
           '<h1>👥 <span data-t="title"></span></h1>' +
           '<span class="live"><span class="dot pulse"></span><span data-t="live"></span> · <span class="upd"></span></span>' +
-          '<div class="seg view"><button data-v="use">📈 <span data-t="vUse"></span></button><button data-v="join">📝 <span data-t="vJoin"></span></button></div>' +
+          '<div class="seg view"><button data-v="use">📈 <span data-t="vUse"></span></button><button data-v="join">📝 <span data-t="vJoin"></span></button><button data-v="ai">🤖 <span data-t="vAi"></span></button></div>' +
           '<div class="sp"></div>' +
-          '<div class="seg range"><button data-r="7" data-t="r7"></button><button data-r="30" data-t="r30"></button><button data-r="90" data-t="r90"></button></div>' +
+          '<div class="seg range member-only"><button data-r="7" data-t="r7"></button><button data-r="30" data-t="r30"></button><button data-r="90" data-t="r90"></button></div>' +
           '<button class="btn refresh">⟳ <span data-t="refresh"></span></button>' +
-          '<button class="btn csv">⇩ CSV</button>' +
+          '<button class="btn csv member-only">⇩ CSV</button>' +
           '<div class="seg lang"><button data-l="ko">KO</button><button data-l="en">EN</button></div>' +
           '<button class="x close" title="Close">×</button>' +
         '</div>' +
         '<div class="body">' +
-          '<div class="banners"></div>' +
-          '<div class="kpis"></div>' +
+          '<div class="banners member-only"></div>' +
+          '<div class="kpis member-only"></div>' +
           '<div class="charts use-only">' +
             '<div class="card"><h3><span data-t="chDaily"></span><span class="note" data-t="chDailyNote"></span><span class="sp"></span>' +
               '<span class="legend">' +
@@ -377,13 +433,14 @@
             '<div class="card bars jfirst"></div>' +
             '<div class="card bars jorg"></div>' +
           '</div>' +
-          '<div class="tbl">' +
+          '<div class="tbl member-only">' +
             '<div class="tools"><div class="search"><input class="q" type="search"></div><div class="chips"></div><div class="pick"></div></div>' +
             '<div class="bulk"><b class="bulkN"></b><button class="btn bMail">✉ <span data-t="copyMail"></span></button>' +
               '<button class="btn bCsv">⇩ <span data-t="selCsv"></span></button><button class="btn bClr" data-t="clearSel"></button></div>' +
             '<div class="scroll"><table><thead><tr class="thead"></tr></thead><tbody class="tbody"></tbody></table></div>' +
             '<div class="foot"></div>' +
           '</div>' +
+          '<div class="ai-panel ai-only"></div>' +
         '</div>' +
         '<aside class="drawer"></aside>' +
         '<div class="rankwin" role="dialog" aria-modal="false"></div>' +
@@ -391,7 +448,7 @@
       '</div>';
 
     $('.close').onclick = function () { if (confirmDiscard()) window.closeMembersModal(); };
-    $('.refresh').onclick = function () { load(); };
+    $('.refresh').onclick = function () { if (view === 'ai') loadAi(); else load(); };
     $('.csv').onclick = function () { downloadCsv(visibleRows()); };
     $('.q').oninput = function (e) { q = e.target.value; renderTable(); };
     $$('.range button').forEach(function (b) {
@@ -408,7 +465,13 @@
       b.onclick = function () {
         if (view === b.dataset.v) return;
         view = b.dataset.v; saveView();
-        renderView(); renderData();
+        renderView();
+        if (view === 'ai') {
+          renderAi();
+          if (!ai.loaded && !ai.loading) loadAi();
+        } else {
+          renderData();
+        }
       };
     });
     $('.bMail').onclick = function () { copyEmails(selectedMembers()); };
@@ -1193,6 +1256,11 @@
 
   function renderData() {
     renderUpd();
+    if (view === 'ai') {
+      renderAi();
+      if (openId && !memoDirty) renderDrawer();
+      return;
+    }
     renderBanners();
     renderKpis();
     // 보이는 보기의 그래프만 그린다(숨은 svg 는 폭이 0 이다)
@@ -1328,13 +1396,330 @@
     };
   }
 
+  // ── AI 사용량 (Free AI) ──
+  function isMissingAiRpc(err) {
+    if (!err) return false;
+    var msg = err.message || '';
+    return err.code === 'PGRST202' || err.code === '42883' ||
+      /could not find the function|function .* does not exist/i.test(msg);
+  }
+  function fmtNum(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return '0';
+    return Math.round(v).toLocaleString(L === 'ko' ? 'ko-KR' : 'en-US');
+  }
+  function fmtKrw(n) { return t('ai_won', { n: fmtNum(n) }); }
+  function fmtUsd(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return '0.00';
+    return v < 1 ? v.toFixed(3) : v.toFixed(2);
+  }
+  function featLabel(f) {
+    var k = 'ai_f_' + f;
+    return I18N[L][k] ? t(k) : String(f || '–');
+  }
+
+  async function loadAi(quiet) {
+    if (!sb) return;
+    var my = ++ai.seq;
+    if (!quiet) { ai.loading = true; renderAi(); }
+    var ps = sb.rpc('admin_ai_usage_summary', { p_days: 30 }).then(function (r) { return r; }, function (e) { return { error: e }; });
+    var po = sb.rpc('admin_ai_usage_by_org', { p_month: ai.month }).then(function (r) { return r; }, function (e) { return { error: e }; });
+    var resS = await ps, resO = await po;
+    if (!root || my !== ai.seq) return;
+    ai.loading = false;
+    ai.loaded = true;
+    var missS = isMissingAiRpc(resS && resS.error);
+    var missO = isMissingAiRpc(resO && resO.error);
+    ai.missingRpc = missS || missO;
+    if (resS && !resS.error) { ai.summary = resS.data || null; ai.errSummary = null; }
+    else { ai.errSummary = missS ? t('ai_noMig') : describeError(resS && resS.error); }
+    if (resO && !resO.error) { ai.byOrg = resO.data || null; ai.errOrg = null; }
+    else { ai.errOrg = missO ? t('ai_noMig') : describeError(resO && resO.error); }
+    renderAi();
+  }
+
+  async function loadAiByOrg() {
+    if (!sb) return;
+    var my = ++ai.orgSeq;
+    ai.loading = true;
+    renderAi();
+    var resO = await sb.rpc('admin_ai_usage_by_org', { p_month: ai.month }).then(function (r) { return r; }, function (e) { return { error: e }; });
+    if (!root || my !== ai.orgSeq) return;
+    ai.loading = false;
+    var missO = isMissingAiRpc(resO && resO.error);
+    if (missO) ai.missingRpc = true;
+    if (resO && !resO.error) { ai.byOrg = resO.data || null; ai.errOrg = null; }
+    else { ai.errOrg = missO ? t('ai_noMig') : describeError(resO && resO.error); }
+    renderAi();
+  }
+
+  function aiFeatureRowsHtml(summary) {
+    var order = ['chatbot', 'command', 'reviewQuick', 'chatTitle'];
+    var map = {};
+    ((summary && summary.by_feature) || []).forEach(function (item) {
+      if (item && item.feature) map[item.feature] = item;
+    });
+    var list = [];
+    order.forEach(function (f) {
+      var it = map[f];
+      list.push({ feature: f, calls: it ? (Number(it.calls) || 0) : 0, cost_krw: it ? (Number(it.cost_krw) || 0) : 0 });
+    });
+    Object.keys(map).forEach(function (f) {
+      if (order.indexOf(f) < 0) {
+        var it = map[f];
+        list.push({ feature: f, calls: Number(it.calls) || 0, cost_krw: Number(it.cost_krw) || 0 });
+      }
+    });
+    var mx = 0;
+    list.forEach(function (x) { if (x.calls > mx) mx = x.calls; });
+    if (!summary) return '<div class="sub">' + esc(ai.loading ? t('loading') : '–') + '</div>';
+    if (mx === 0) return '<div class="sub">' + esc(t('ai_k_featNone')) + '</div>';
+    var h = '<div class="ai-feat-list">';
+    list.forEach(function (x) {
+      var w = mx > 0 ? Math.round(x.calls / mx * 100) : 0;
+      h += '<div class="ai-feat-row">' +
+        '<span class="fn" title="' + esc(x.feature) + '">' + esc(featLabel(x.feature)) + '</span>' +
+        '<div class="ftrack"><i style="width:' + esc(w) + '%"></i></div>' +
+        '<span class="fv">' + esc(fmtNum(x.calls) + ' · ' + fmtKrw(x.cost_krw)) + '</span>' +
+      '</div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  function renderAi() {
+    var box = root && root.querySelector('.ai-panel');
+    if (!box) return;
+    var s = ai.summary;
+    var bo = ai.byOrg;
+    var monthCost = s ? (Number(s.month_cost_krw) || 0) : 0;
+    var globalCap = s ? (Number(s.global_cap_krw) || 0) : 0;
+    var capPct = globalCap > 0 ? (monthCost / globalCap * 100) : 0;
+    var capBarW = Math.min(100, Math.max(0, Math.round(capPct)));
+    var capCls = capPct >= 95 ? 'danger' : capPct >= 80 ? 'warn' : '';
+    var stopped = !!(s && s.emergency_stop);
+
+    var h = '';
+    // 상단 툴바: 제목 + 월 선택기 + 새로고침
+    h += '<div class="ai-bar">' +
+      '<span class="ai-title">🤖 ' + esc(t('ai_title')) + '</span>' +
+      '<span class="ai-sub">' + esc(t('ai_sub')) + '</span>' +
+      '<span class="sp"></span>' +
+      '<label>' + esc(t('ai_month')) + ' <input type="month" class="ai-month" value="' + esc(ai.month) + '"></label>' +
+      '<button type="button" class="btn ai-refresh"' + (ai.loading ? ' disabled' : '') + '>⟳ ' + esc(t('refresh')) + '</button>' +
+    '</div>';
+
+    // 에러 / 마이그레이션 미적용 안내 배너
+    if (ai.missingRpc) {
+      h += '<div class="banner">' + esc(t('ai_noMig')) + '</div>';
+    } else {
+      if (ai.errSummary) h += '<div class="banner err">' + esc(ai.errSummary) + '</div>';
+      if (ai.errOrg && ai.errOrg !== ai.errSummary) h += '<div class="banner err">' + esc(ai.errOrg) + '</div>';
+    }
+
+    // 요약 카드 4개
+    h += '<div class="kpis ai-kpis">';
+    // 1. 이번 달 총 비용 + 상한 진행바
+    h += '<div class="kpi' + (capCls === 'danger' ? ' kdanger' : capCls === 'warn' ? ' kwarn' : '') + '">' +
+      '<div class="lb">' + esc(t('ai_k_cost')) + '</div>' +
+      '<div class="v">' + esc(s ? fmtKrw(monthCost) : '–') + '</div>' +
+      '<div class="sub">' + esc(s ? t('ai_k_capSub', { cap: fmtKrw(globalCap), pct: capPct.toFixed(1), usd: fmtUsd(s.month_cost_usd) }) : (ai.loading ? t('loading') : '–')) + '</div>' +
+      '<div class="bar"><i class="' + esc(capCls) + '" style="width:' + esc(s ? capBarW : 0) + '%"></i></div>' +
+    '</div>';
+    // 2. 총 호출 수 (최근 30일)
+    h += '<div class="kpi">' +
+      '<div class="lb">' + esc(t('ai_k_calls')) + '</div>' +
+      '<div class="v">' + esc(s ? t('ai_cnt', { n: fmtNum(s.total_calls) }) : '–') + '</div>' +
+      '<div class="sub">' + esc(s ? t('ai_k_callsSub', { krw: fmtKrw(s.total_cost_krw), usd: fmtUsd(s.total_cost_usd) }) : (ai.loading ? t('loading') : '–')) + '</div>' +
+    '</div>';
+    // 3. 기능별 호출 분포
+    h += '<div class="kpi">' +
+      '<div class="lb">' + esc(t('ai_k_feat')) + '</div>';
+    h += aiFeatureRowsHtml(s);
+    h += '</div>';
+    // 4. 현재 상태 배지
+    h += '<div class="kpi ' + (s ? (stopped ? 'kdanger' : 'klive') : '') + '">' +
+      '<div class="lb">' + esc(t('ai_k_status')) + '</div>' +
+      '<div>';
+    if (s) {
+      h += '<span class="ai-status-badge ' + (stopped ? 'stop' : 'ok') + '">' +
+        (stopped ? '🚨 ' : '<span class="dot pulse"></span>') +
+        esc(stopped ? t('ai_st_stop') : t('ai_st_ok')) + '</span>';
+    } else {
+      h += '<div class="v">–</div>';
+    }
+    h += '</div>' +
+      '<div class="sub" style="margin-top:8px">' + esc(s ? t('ai_k_limSub', { d: fmtNum(s.daily_limit), m: fmtNum(s.monthly_limit), o: fmtKrw(s.org_cap_krw) }) : (ai.loading ? t('loading') : '–')) + '</div>' +
+    '</div>';
+    h += '</div>';
+
+    // 고객사(회사)별 & 상위 사용자 표
+    var orgs = (bo && bo.orgs) || [];
+    var users = (bo && bo.top_users) || [];
+    var dispMonth = (bo && bo.month) || ai.month;
+    h += '<div class="ai-tables">';
+    // 고객사별 표
+    h += '<div class="ai-tcard">' +
+      '<h3>' + esc(t('ai_t_org')) + '<span class="note">' + esc(t('ai_t_orgNote', { m: dispMonth })) + '</span></h3>' +
+      '<div class="scroll"><table><thead><tr>' +
+        '<th class="nosort">' + esc(t('ai_h_org')) + '</th>' +
+        '<th class="nosort">' + esc(t('ai_h_calls')) + '</th>' +
+        '<th class="nosort">' + esc(t('ai_h_cost')) + '</th>' +
+        '<th class="nosort">' + esc(t('ai_h_pct')) + '</th>' +
+      '</tr></thead><tbody>';
+    if (ai.loading && !bo) {
+      h += '<tr><td colspan="4" class="empty">' + esc(t('loading')) + '</td></tr>';
+    } else if (!orgs.length) {
+      h += '<tr><td colspan="4" class="empty">' + esc(t('ai_emptyOrg')) + '</td></tr>';
+    } else {
+      orgs.forEach(function (o) {
+        var cap = Number(o.cap_krw) || 10000;
+        var cost = Number(o.cost_krw) || 0;
+        var pct = o.pct_used != null ? Number(o.pct_used) : (cap > 0 ? cost / cap * 100 : 0);
+        var cls = pct >= 95 ? 'danger' : pct >= 80 ? 'warn' : '';
+        var rowCls = cls ? (cls + '-row') : '';
+        var bw = Math.min(100, Math.max(0, Math.round(pct)));
+        h += '<tr class="' + esc(rowCls) + '">' +
+          '<td><div class="nm">' + esc(o.org_name || t('orgNone')) + '</div></td>' +
+          '<td class="num">' + esc(fmtNum(o.calls)) + '</td>' +
+          '<td class="num">' + esc(fmtKrw(cost)) + '</td>' +
+          '<td><span class="ai-pct"><span class="ai-pbar"><i class="' + esc(cls) + '" style="width:' + esc(bw) + '%"></i></span>' +
+            '<span class="num pv ' + esc(cls) + '">' + esc(pct.toFixed(1) + '%') + '</span>' +
+            '<span class="af num">(' + esc(fmtKrw(cap)) + ')</span></span></td>' +
+        '</tr>';
+      });
+    }
+    h += '</tbody></table></div></div>';
+
+    // 상위 사용자 표
+    h += '<div class="ai-tcard">' +
+      '<h3>' + esc(t('ai_t_user')) + '<span class="note">' + esc(t('ai_t_userNote', { m: dispMonth })) + '</span></h3>' +
+      '<div class="scroll"><table><thead><tr>' +
+        '<th class="nosort">' + esc(t('ai_h_uname')) + '</th>' +
+        '<th class="nosort">' + esc(t('ai_h_uemail')) + '</th>' +
+        '<th class="nosort">' + esc(t('ai_h_uorg')) + '</th>' +
+        '<th class="nosort">' + esc(t('ai_h_calls')) + '</th>' +
+        '<th class="nosort">' + esc(t('ai_h_cost')) + '</th>' +
+      '</tr></thead><tbody>';
+    if (ai.loading && !bo) {
+      h += '<tr><td colspan="5" class="empty">' + esc(t('loading')) + '</td></tr>';
+    } else if (!users.length) {
+      h += '<tr><td colspan="5" class="empty">' + esc(t('ai_emptyUser')) + '</td></tr>';
+    } else {
+      users.forEach(function (u) {
+        var canOpen = !!(u.user_id && byId(u.user_id));
+        h += '<tr' + (canOpen ? ' class="clickable" data-uid="' + esc(u.user_id) + '"' : '') + '>' +
+          '<td class="nm">' + esc(u.name || '–') + '</td>' +
+          '<td>' + esc(u.email || '–') + '</td>' +
+          '<td class="org">' + esc(u.org_name || '–') + '</td>' +
+          '<td class="num">' + esc(fmtNum(u.calls)) + '</td>' +
+          '<td class="num">' + esc(fmtKrw(u.cost_krw)) + '</td>' +
+        '</tr>';
+      });
+    }
+    h += '</tbody></table></div></div>';
+    h += '</div>';
+
+    // 한도 & 비상 차단 설정 폼
+    var isDis = !s || ai.missingRpc || ai.saving;
+    var dLim = s && s.daily_limit != null ? s.daily_limit : 50;
+    var mLim = s && s.monthly_limit != null ? s.monthly_limit : 500;
+    var oCap = s && s.org_cap_krw != null ? s.org_cap_krw : 10000;
+    var gCap = s && s.global_cap_krw != null ? s.global_cap_krw : 100000;
+    h += '<div class="ai-limits">' +
+      '<h3>⚙ ' + esc(t('ai_lim_title')) + '<span class="note">' + esc(t('ai_lim_note')) + '</span></h3>' +
+      '<div class="ai-form-grid">' +
+        '<div class="ai-field"><label>' + esc(t('ai_in_daily')) + '</label>' +
+          '<input type="number" min="0" step="1" class="ai-in-daily" value="' + esc(dLim) + '"' + (isDis ? ' disabled' : '') + '></div>' +
+        '<div class="ai-field"><label>' + esc(t('ai_in_monthly')) + '</label>' +
+          '<input type="number" min="0" step="1" class="ai-in-monthly" value="' + esc(mLim) + '"' + (isDis ? ' disabled' : '') + '></div>' +
+        '<div class="ai-field"><label>' + esc(t('ai_in_orgCap')) + '</label>' +
+          '<input type="number" min="0" step="1000" class="ai-in-orgcap" value="' + esc(oCap) + '"' + (isDis ? ' disabled' : '') + '></div>' +
+        '<div class="ai-field"><label>' + esc(t('ai_in_globalCap')) + '</label>' +
+          '<input type="number" min="0" step="1000" class="ai-in-globalcap" value="' + esc(gCap) + '"' + (isDis ? ' disabled' : '') + '></div>' +
+      '</div>' +
+      '<div class="ai-form-foot">' +
+        '<label class="ai-stop-chk' + (stopped ? ' on' : '') + '"><input type="checkbox" class="ai-in-stop"' + (stopped ? ' checked' : '') + (isDis ? ' disabled' : '') + '> ' +
+          '<span>' + esc(t('ai_in_stop')) + '</span></label>' +
+        '<span class="sp"></span>' +
+        (ai.saveMsg ? '<span class="ai-save-msg' + (ai.saveErr ? ' err' : '') + '">' + esc(ai.saveMsg) + '</span>' : '') +
+        '<button type="button" class="btn pri ai-save"' + (isDis ? ' disabled' : '') + '>' + esc(ai.saving ? t('ai_saving') : t('ai_save')) + '</button>' +
+      '</div>' +
+    '</div>';
+
+    box.innerHTML = h;
+
+    // 이벤트 연결
+    var mIn = box.querySelector('.ai-month');
+    if (mIn) mIn.onchange = function () {
+      if (!mIn.value) return;
+      ai.month = mIn.value;
+      loadAiByOrg();
+    };
+    var rfBtn = box.querySelector('.ai-refresh');
+    if (rfBtn) rfBtn.onclick = function () { loadAi(); };
+    var stopChk = box.querySelector('.ai-in-stop');
+    if (stopChk) stopChk.onchange = function () {
+      if (stopChk.parentNode) stopChk.parentNode.classList.toggle('on', stopChk.checked);
+    };
+    var svBtn = box.querySelector('.ai-save');
+    if (svBtn) svBtn.onclick = function () { saveAiLimits(box); };
+    Array.prototype.forEach.call(box.querySelectorAll('tr[data-uid]'), function (tr) {
+      tr.onclick = function () { openDrawer(tr.dataset.uid); };
+    });
+  }
+
+  function parseNonNegInt(el) {
+    var raw = el ? String(el.value || '').trim() : '';
+    if (!/^\d+$/.test(raw)) return NaN;
+    return parseInt(raw, 10);
+  }
+
+  async function saveAiLimits(box) {
+    if (!sb || ai.saving) return;
+    var daily = parseNonNegInt(box.querySelector('.ai-in-daily'));
+    var monthly = parseNonNegInt(box.querySelector('.ai-in-monthly'));
+    var orgCap = parseNonNegInt(box.querySelector('.ai-in-orgcap'));
+    var globalCap = parseNonNegInt(box.querySelector('.ai-in-globalcap'));
+    var stop = !!box.querySelector('.ai-in-stop').checked;
+    if (!isFinite(daily) || !isFinite(monthly) || !isFinite(orgCap) || !isFinite(globalCap)) {
+      ai.saveMsg = t('ai_invalid'); ai.saveErr = true;
+      toast(ai.saveMsg, true); renderAi(); return;
+    }
+    var wasStopped = !!(ai.summary && ai.summary.emergency_stop);
+    if (stop && !wasStopped && !window.confirm(t('ai_confirmStop'))) return;
+    ai.saving = true; ai.saveMsg = ''; ai.saveErr = false;
+    renderAi();
+    var r = await sb.rpc('admin_update_ai_limits', {
+      p_daily_limit: daily,
+      p_monthly_limit: monthly,
+      p_org_cap_krw: orgCap,
+      p_global_cap_krw: globalCap,
+      p_emergency_stop: stop
+    }).then(function (res) { return res; }, function (e) { return { error: e }; });
+    if (!root) return;
+    ai.saving = false;
+    if (r.error) {
+      ai.saveMsg = isMissingAiRpc(r.error) ? t('ai_noMig') : t('errAction', { m: r.error.message || 'unknown' });
+      ai.saveErr = true;
+      toast(ai.saveMsg, true);
+      renderAi();
+      return;
+    }
+    ai.saveMsg = t('ai_saved');
+    ai.saveErr = false;
+    toast(ai.saveMsg);
+    await loadAi(true);
+  }
+
   function onKey(e) {
     if (e.key !== 'Escape' || !root) return;
     if (openId) closeDrawer();
     else if (rank.open) closeRank();
     else if (confirmDiscard()) window.closeMembersModal();
   }
-  function onResize() { if (root) renderDailyAny(); }
+  function onResize() { if (root && view !== 'ai') renderDailyAny(); }
 
   window.StrixMembersDashboard = {
     open: function (box, client) {
@@ -1342,8 +1727,9 @@
       shell();
       renderAll();
       load();
+      if (view === 'ai') loadAi();
       timers.push(setInterval(renderUpd, 1000));
-      timers.push(setInterval(function () { if (!document.hidden) load(true); }, REFRESH_MS));
+      timers.push(setInterval(function () { if (!document.hidden) { if (view === 'ai') loadAi(true); else load(true); } }, REFRESH_MS));
       document.addEventListener('keydown', onKey);
       window.addEventListener('resize', onResize);
     },
@@ -1358,6 +1744,7 @@
       openId = null; detail = null; detailFor = null; memoDirty = false; sel = {};
       extra = null; extraError = null; joinCache = null; joinCacheKey = null; dayPick = null;
       rank = { open: false, days: 30, by: 'mins', data: null, err: null, seq: 0, loading: false, pos: null };
+      ai = newAiState();
     }
   };
 })();
