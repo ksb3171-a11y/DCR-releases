@@ -74,6 +74,11 @@ window.STRIX_VIDEOS = {
             "duration": "4:22"
           },
           {
+            "id": "OyNHFTqQcGY",
+            "title": "STRIX 구조평면도로 3D 모델 자동 생성 따라하기 — Drawing to Modeling (RC · 철골)",
+            "duration": "4:38"
+          },
+          {
             "id": "WDFHpJl5si8",
             "title": "판 요소 바닥하중 입력 따라하기 — Add Plate",
             "duration": "5:22"
@@ -132,6 +137,11 @@ window.STRIX_VIDEOS = {
             "id": "j3m5J1-vPF0",
             "title": "인방보 강성 조정 따라하기 — 벽식 아파트 인방보 휨 NG 자동 해결",
             "duration": "4:39"
+          },
+          {
+            "id": "Yq4de0CmOKE",
+            "title": "슬래브 배근 층 구간 따라하기 — 보강근 · 계산서 · 배근도 DXF",
+            "duration": "12:01"
           },
           {
             "id": "ut2Mjb7df64",
@@ -286,6 +296,11 @@ window.STRIX_VIDEOS = {
             "duration": "4:40"
           },
           {
+            "id": "lEmKOK7nsP4",
+            "title": "STRIX 3D Model from Structural Plans Tutorial — Drawing to Modeling (RC & Steel)",
+            "duration": "5:06"
+          },
+          {
             "id": "AAMHMnjwPb4",
             "title": "STRIX Plate Elements and Floor Loads Tutorial — Add Plate",
             "duration": "5:40"
@@ -344,6 +359,11 @@ window.STRIX_VIDEOS = {
             "id": "5jYCvMS54Rk",
             "title": "STRIX Coupling Beam Stiffness Tuning Tutorial — Auto-Tune for Wall-Type Apartments",
             "duration": "5:18"
+          },
+          {
+            "id": "o2J4ZdHO46c",
+            "title": "STRIX Slab Reinforcement by Story Range Tutorial — ADD Bars, Report and DXF",
+            "duration": "13:26"
           },
           {
             "id": "OKDtOKK9R7U",
