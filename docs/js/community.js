@@ -789,7 +789,7 @@
         '<a class="cm-back" href="#b/' + p.board + '">← ' + esc(bLabel(p.board)) + '</a>' +
       '</div>' +
       '<article class="cm-post">' +
-        '<p id="cmReadStatus" role="status" style="font-size:12px;color:#c8c8c8" hidden></p>' +
+        '<p id="cmReadStatus" role="status" style="font-size:12px;color:var(--text-dim)" hidden></p>' +
         '<h1 class="cm-ptitle">' + (p.is_pinned ? '📌 ' : '') + esc(p.title) + '</h1>' +
         '<div class="cm-pmeta">' +
           (p.status ? '<span class="cm-badge' + stClass(p.status) + '">' + esc(stLabel(p.status)) + '</span>' : '') +

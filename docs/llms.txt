@@ -1,0 +1,47 @@
+# STRIX
+
+> Commercial desktop structural analysis and design platform for Windows, developed by LPK SOFT Co., Ltd. Integrates 3D modeling, linear and nonlinear structural analysis, multi-code RC and steel design, and editable calculation reports in one application.
+
+## Overview
+
+- **Platform**: Windows 10 / 11 desktop application (bundled STRIX analysis engine, local execution, auto-update)
+- **Workflow**: 3D modeling (including DXF import and optional BYOK AI-assisted modeling) → gravity/wind/seismic loading → linear static, modal, response-spectrum (RSA), ATC-40 Pushover, and nonlinear time-history (THA) analysis → automated member design and DCR checks → editable PDF and Excel calculation reports
+- **Auditability**: Result DNA traces every design value back to its governing load combination and code provision
+
+## STRIX Engine Verification
+
+- **Closed-form & published benchmarks**: 21 benchmarks / 131 checks — all 131 passed on the STRIX engine against known analytical, closed-form, converged, and published solutions (including NAFEMS shell/membrane, response-spectrum frames, P-M-M column hinge mechanics, and time-history integration)
+- **Building cross-comparisons**: 27 real building models compared against MIDAS Gen and ETABS for natural periods, frame member forces, and design verdicts (MIDAS Gen and ETABS are trademarks of their respective owners, used for reference comparison only)
+
+## Supported Design Codes
+
+- **KDS** — Korean Design Standard (reinforced concrete, structural steel, seismic, and wind)
+- **ACI 318-19** — Building Code Requirements for Structural Concrete (beams, columns, shear walls, basement walls, footings)
+- **ASCE 7-22** — Minimum Design Loads and Associated Criteria for Buildings and Other Structures (load combinations, seismic ELF/RSA, wind)
+- **AISC 360** — Specification for Structural Steel Buildings (LRFD/ASD member strength, stability, and interaction checks)
+
+## Key Pages
+
+- [Home](https://lpksoft.com/): Platform overview, verification highlights, workflow, pricing summary, and Windows download
+- [Product](https://lpksoft.com/product.html): Detailed modeling, analysis, design, and reporting capabilities
+- [Verification](https://lpksoft.com/verification.html): STRIX Engine Verification Report and all 21 benchmark cases with printable PDF reports
+- [ACI 318-19 Concrete Design](https://lpksoft.com/aci-318.html): Reinforced concrete member design workflow and provision coverage under ACI 318-19
+- [ASCE 7-22 Loads & Seismic](https://lpksoft.com/asce-7.html): Seismic, wind, and gravity load generation and combinations under ASCE 7-22
+- [AISC 360 Steel Design](https://lpksoft.com/aisc-360.html): Structural steel member checks and design workflow under AISC 360
+- [Free Structural Calculators Hub](https://lpksoft.com/tools/): All 7 free client-side structural engineering calculators (ACI 318-19, ASCE 7-22, AISC 360-22)
+- [Free ACI 318-19 RC Beam Calculator](https://lpksoft.com/tools/aci-318-beam-calculator.html): Browser-based rectangular RC beam flexure and shear calculator under ACI 318-19 (US Customary and SI units)
+- [Free ACI 318-19 RC Column P-M Calculator](https://lpksoft.com/tools/aci-318-column-calculator.html): Browser-based tied/spiral RC column axial capacity and P-M interaction diagram calculator under ACI 318-19
+- [Free ACI 318-19 Special Shear Wall Calculator](https://lpksoft.com/tools/aci-318-shear-wall-calculator.html): Browser-based ACI 318-19 §18.10 special structural wall shear amplification (Ωv·ωv, φVn) and SBE check calculator
+- [Free AISC 360-22 Steel Beam Calculator](https://lpksoft.com/tools/aisc-360-beam-calculator.html): Browser-based LRFD W-shape flexure (LTB) and web shear calculator under AISC 360-22 with 25 AISC v16.0 shapes
+- [Free AISC 360-22 Steel Column & Base Plate Calculator](https://lpksoft.com/tools/aisc-360-column-calculator.html): Browser-based LRFD steel column buckling (Ch. E3/E7) and base plate bearing (§J8) calculator with 26 AISC v16.0 W/HSS shapes
+- [Free ASCE 7-22 Seismic Calculator](https://lpksoft.com/tools/asce-7-seismic-calculator.html): Browser-based ASCE 7-22 design response spectrum and ELF base shear (Cs, V, Fx) calculator
+- [Free ASCE 7-22 Wind Pressure Calculator](https://lpksoft.com/tools/asce-7-wind-calculator.html): Browser-based ASCE 7-22 Ch. 27 MWFRS velocity pressure (qz, qh, G) and net wind pressure calculator
+- [Resources](https://lpksoft.com/resources.html): Documentation, sample reports, and reference materials
+- [Video Tutorials](https://lpksoft.com/videos.html): Guided walkthroughs and feature demonstrations
+- [Pricing](https://lpksoft.com/pricing.html): Self-serve Pioneer, Annual, and Monthly commercial licensing plans and beta availability
+
+## Additional Pages
+
+- [AI-Assisted Engineering](https://lpksoft.com/ai.html): Natural-language modeling, pre-analysis model diagnostics, and local-first BYOK architecture
+- [Community](https://lpksoft.com/community.html): Q&A, bug reports, and feature requests
+- [Brand](https://lpksoft.com/brand.html): Brand overview and identity guidelines

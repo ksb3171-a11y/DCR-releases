@@ -2,9 +2,49 @@
    STRIX Design System — Design Tokens (single source)
    DEC-VISUAL A: "Dark technical elegance" — refined dark + teal, data/verification friendly.
    Used by all site pages. Do NOT hardcode colors/sizes in page files; reference tokens.
+
+   THEMES (site_theme_devplan.md) — two palettes share every token name:
+     dark  = the block below (default; `:root`)
+     light = `:root[data-theme="light"]` further down
+   js/theme.js sets <html data-theme> before first paint (visitor choice →
+   OS prefers-color-scheme → dark). A colour that must follow the theme is a
+   token; for a translucent tint use the channel tokens:
+     rgb(var(--accent-rgb) / 0.3)   ← not rgba(78,201,176,0.3)
+   Always-dark islands (selector list below) stay dark in both themes on purpose;
+   they also get `color: var(--text)` in components.css so inherited text follows.
    ============================================================================ */
 
-:root {
+/* Always-dark islands (keep the dark palette inside them in BOTH themes):
+   admin dashboard · video player frame · brand-sheet "on dark" logo stages. */
+:root, .mdash, .mdash-tip, .theme-dark, .vid-frame, body[data-page="brand"] .stage:not(.light) {
+  color-scheme: dark;
+
+  /* ── Channel tokens (for translucent tints: rgb(var(--x-rgb) / a)) ── */
+  --ink-rgb:     255 255 255;  /* overlays/hairlines: white on dark, navy on light */
+  --bg-rgb:      10 10 19;
+  --accent-rgb:  78 201 176;
+  --ok-rgb:      78 201 138;
+  --blue-rgb:    86 156 214;
+  --gold-rgb:    220 220 170;
+  --violet-rgb:  197 134 192;
+  --warn-rgb:    224 179 65;
+  --danger-rgb:  224 108 108;
+  --red-rgb:     224 92 92;
+  --coral-rgb:   244 135 113;
+  --green-rgb:   106 153 85;
+  --shadow-rgb:  0 0 0;
+  --surface2-rgb: 22 22 42;    /* = --surface-2, for translucent panel fades */
+  --fab-rgb:     30 30 50;     /* floating quick buttons */
+
+  /* ── Strong text (headings, emphasis) ── */
+  --text-strong: #fff;
+  --field-focus: #0d0d1a;      /* calculator input background while focused */
+
+  /* ── Extra named colours (board status / errors) ── */
+  --red:    #e05c5c;
+  --coral:  #f48771;
+  --green:  #6a9955;
+
   /* ── Surfaces (deep navy-black, clear elevation steps) ── */
   --bg:          #0a0a13;   /* page base */
   --surface-1:   #10101e;   /* sections / large panels */
@@ -105,6 +145,80 @@
   --accent2: var(--blue);
   --accent3: var(--violet);
 }
+
+/* ============================================================================
+   LIGHT THEME — "Daylight drafting table": clean paper whites, slate ink,
+   deep teal accent. Every text token clears WCAG AA (4.5:1) on --bg and on
+   --surface-2; values checked in site_theme_devplan.md §4.
+   ============================================================================ */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --ink-rgb:     15 23 42;
+  --bg-rgb:      246 248 251;
+  --accent-rgb:  13 128 118;
+  --ok-rgb:      21 128 61;
+  --blue-rgb:    29 104 176;
+  --gold-rgb:    146 104 0;
+  --violet-rgb:  139 61 135;
+  --warn-rgb:    161 98 7;
+  --danger-rgb:  190 38 38;
+  --red-rgb:     190 38 38;
+  --coral-rgb:   194 65 12;
+  --green-rgb:   21 128 61;
+  --shadow-rgb:  15 23 42;
+  --surface2-rgb: 255 255 255;
+  --fab-rgb:     255 255 255;
+
+  --text-strong: #0b1220;
+  --field-focus: #ffffff;
+  --red:    #b02222;
+  --coral:  #a8380a;
+  --green:  #126b33;
+
+  --bg:           #f6f8fb;
+  --surface-1:     #edf2f6;
+  --surface-2:     #ffffff;
+  --surface-3:     #f2f6f9;
+  --surface-glass: rgba(255,255,255,0.86);
+
+  --border:        rgba(15,23,42,0.11);
+  --border-strong: rgba(15,23,42,0.20);
+  --border-accent: rgba(13,128,118,0.42);
+
+  /* 2026-12-03 crispness pass (user: light text looked faint) — one step darker
+     than the AA-only values (#1b2433 / #39445a / #536077 / #566174). */
+  --text:      #141b29;
+  --text-soft: #283244;
+  --text-dim:  #3d475a;
+  --text-mute: #4a5467;
+  /* Dark-on-light text reads thinner than light-on-dark: regular weight is 500 here. */
+  --fw-reg: 500;
+
+  --accent:        #08665e;
+  --accent-bright: #075750;
+  --accent-ink:    #ffffff;
+  --accent-soft:   rgba(13,128,118,0.09);
+  --accent-glow:   rgba(13,128,118,0.22);
+
+  --blue:   #195a98;
+  --violet: #7f3779;
+  --gold:   #6e4f00;
+
+  --ok:          #126b33;
+  --ok-soft:     rgba(21,128,61,0.10);
+  --warn:        #87520a;
+  --warn-soft:   rgba(161,98,7,0.10);
+  --danger:      #b02222;
+  --danger-soft: rgba(190,38,38,0.09);
+
+  --shadow-1: 0 1px 3px rgba(15,23,42,0.06), 0 2px 10px rgba(15,23,42,0.05);
+  --shadow-2: 0 10px 34px rgba(15,23,42,0.12);
+  --shadow-accent: 0 8px 28px rgba(13,128,118,0.16);
+}
+
+/* Theme switch should not animate every surface at once. */
+html.theme-switching, html.theme-switching * { transition: none !important; }
 
 /* Reduced-motion respect (accessibility) */
 @media (prefers-reduced-motion: reduce) {

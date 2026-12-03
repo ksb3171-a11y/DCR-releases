@@ -28,6 +28,10 @@
       'nav.pricing': 'Pricing',
       'nav.resources': 'Resources',
       'nav.download': 'Download',
+      'theme.label': 'Theme',
+      'theme.light': 'Light',
+      'theme.dark': 'Dark',
+      'theme.system': 'System',
       'nav.cta': 'Download for Windows',
       'nav.board': 'Feedback',
       'nav.community': 'Community',
@@ -986,6 +990,10 @@
       'nav.pricing': '가격',
       'nav.resources': '리소스',
       'nav.download': '다운로드',
+      'theme.label': '화면 테마',
+      'theme.light': '라이트',
+      'theme.dark': '다크',
+      'theme.system': '시스템 설정',
       'nav.cta': 'Windows 다운로드',
       'nav.board': '피드백',
       'nav.community': '커뮤니티',
@@ -1943,6 +1951,10 @@
       'nav.pricing': '価格',
       'nav.resources': 'リソース',
       'nav.download': 'ダウンロード',
+      'theme.label': 'テーマ',
+      'theme.light': 'ライト',
+      'theme.dark': 'ダーク',
+      'theme.system': 'システム設定',
       'nav.cta': 'Windows版をダウンロード',
       'nav.board': 'フィードバック',
       'nav.community': 'コミュニティ',
@@ -2900,6 +2912,10 @@
       'nav.pricing': '价格',
       'nav.resources': '资源',
       'nav.download': '下载',
+      'theme.label': '主题',
+      'theme.light': '浅色',
+      'theme.dark': '深色',
+      'theme.system': '跟随系统',
       'nav.cta': '下载 Windows 版',
       'nav.board': '反馈',
       'nav.community': '社区',
@@ -3850,6 +3866,10 @@
     document.querySelectorAll('[data-i18n-ph]').forEach(el => {
       const v = t[el.getAttribute('data-i18n-ph')];
       if (v !== undefined) el.placeholder = v;
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+      const v = t[el.getAttribute('data-i18n-title')];
+      if (v !== undefined) { el.title = v; el.setAttribute('aria-label', v); }
     });
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
 

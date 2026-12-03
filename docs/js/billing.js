@@ -68,7 +68,7 @@
     card.style.cssText = 'max-width:440px;width:100%;background:var(--surface-2,#14161d);border:1px solid var(--border,rgba(255,255,255,.1));border-radius:16px;padding:26px 26px 20px;box-shadow:0 24px 64px rgba(0,0,0,.55);transform:translateY(10px) scale(.98);transition:transform .18s cubic-bezier(.2,.8,.2,1);';
     var ui = 'font-family:var(--font-ui,system-ui,-apple-system,sans-serif)';
     var icon  = opts.icon  ? '<div style="font-size:30px;line-height:1;margin-bottom:12px">' + opts.icon + '</div>' : '';
-    var title = opts.title ? '<div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:8px;' + ui + '">' + escapeHtml(opts.title) + '</div>' : '';
+    var title = opts.title ? '<div style="font-size:17px;font-weight:700;color:var(--text-strong,#fff);margin-bottom:8px;' + ui + '">' + escapeHtml(opts.title) + '</div>' : '';
     card.innerHTML = icon + title +
       '<div style="font-size:14px;line-height:1.6;color:var(--text-soft,#c7ccd6);' + ui + '">' + escapeHtml(message) + '</div>' +
       '<div style="display:flex;justify-content:flex-end;margin-top:22px">' +
@@ -159,7 +159,7 @@
       // Options are built with DOM nodes (textContent), not HTML strings.
       function opt(val, label, checked) {
         var lab = document.createElement('label');
-        lab.style.cssText = 'display:flex;align-items:center;gap:10px;padding:10px 12px;margin-top:8px;border:1px solid var(--border,rgba(255,255,255,.1));border-radius:10px;cursor:pointer;color:#fff;font-size:14px;' + ui;
+        lab.style.cssText = 'display:flex;align-items:center;gap:10px;padding:10px 12px;margin-top:8px;border:1px solid var(--border,rgba(255,255,255,.1));border-radius:10px;cursor:pointer;color:var(--text-strong,#fff);font-size:14px;' + ui;
         var inp = document.createElement('input');
         inp.type = 'radio'; inp.name = 'billCountry'; inp.value = val; inp.checked = !!checked;
         lab.appendChild(inp);
@@ -168,7 +168,7 @@
       }
       ov.innerHTML =
         '<div role="dialog" aria-modal="true" style="max-width:460px;width:100%;background:var(--surface-2,#14161d);border:1px solid var(--border,rgba(255,255,255,.1));border-radius:16px;padding:24px;box-shadow:0 24px 64px rgba(0,0,0,.55)">' +
-          '<div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:8px;' + ui + '">' + escapeHtml(t('prc.countryTitle', 'Billing country')) + '</div>' +
+          '<div style="font-size:17px;font-weight:700;color:var(--text-strong,#fff);margin-bottom:8px;' + ui + '">' + escapeHtml(t('prc.countryTitle', 'Billing country')) + '</div>' +
           '<div style="font-size:13px;line-height:1.6;color:var(--text-soft,#c7ccd6);' + ui + '">' + escapeHtml(t('prc.countryBody', '')) + '</div>' +
           '<div data-slot="countries"></div>' +
           '<div data-slot="kr" style="margin-top:14px"></div>' +
@@ -187,7 +187,7 @@
       function para(text) { var d = document.createElement('div'); d.style.cssText = txt; d.textContent = text; return d; }
       function check(key, label) {
         var lab = document.createElement('label');
-        lab.style.cssText = 'display:flex;align-items:flex-start;gap:8px;margin-top:8px;cursor:pointer;color:#fff;font-size:13px;line-height:1.5;' + ui;
+        lab.style.cssText = 'display:flex;align-items:flex-start;gap:8px;margin-top:8px;cursor:pointer;color:var(--text-strong,#fff);font-size:13px;line-height:1.5;' + ui;
         var c = document.createElement('input'); c.type = 'checkbox'; c.setAttribute('data-consent', key); c.style.marginTop = '3px';
         lab.appendChild(c); lab.appendChild(document.createTextNode(label));
         return lab;
@@ -195,7 +195,7 @@
       var bizLabel = para(t('prc.bizNoLabel', 'Business registration number (optional)'));
       var biz = document.createElement('input');
       biz.type = 'text'; biz.inputMode = 'numeric'; biz.maxLength = 12; biz.placeholder = '000-00-00000'; biz.setAttribute('autocomplete', 'off');
-      biz.style.cssText = 'width:100%;margin-top:6px;padding:8px 10px;border-radius:8px;border:1px solid var(--border-strong,rgba(255,255,255,.2));background:var(--surface-1,#0e1015);color:#fff;font-size:14px;font-family:var(--font-mono,monospace)';
+      biz.style.cssText = 'width:100%;margin-top:6px;padding:8px 10px;border-radius:8px;border:1px solid var(--border-strong,rgba(255,255,255,.2));background:var(--surface-1,#0e1015);color:var(--text-strong,#fff);font-size:14px;font-family:var(--font-mono,monospace)';
       var bizHint = para(t('prc.bizNoHint', 'Enter it to buy as a business (checked with the National Tax Service). Leave it empty to buy as an individual.'));
       var consentBox = document.createElement('div');
       kr.appendChild(bizLabel); kr.appendChild(biz); kr.appendChild(bizHint); kr.appendChild(consentBox);

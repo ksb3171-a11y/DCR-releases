@@ -16,9 +16,12 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
+/* Light: body text one weight heavier (--fw-reg 500) and the platform's own
+   smoothing — greyscale antialiasing thins dark text on a light page (macOS). */
+:root[data-theme="light"] body { font-weight: var(--fw-reg); -webkit-font-smoothing: auto; }
 a { color: inherit; text-decoration: none; }
 img, svg, video { display: block; max-width: 100%; }
-::selection { background: var(--accent-glow); color: #fff; }
+::selection { background: var(--accent-glow); color: var(--text-strong); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
 /* ── Layout primitives ── */
@@ -41,7 +44,7 @@ img, svg, video { display: block; max-width: 100%; }
   display: inline-flex; align-items: center; gap: 8px;
 }
 .eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--accent); opacity: 0.7; }
-.section-title { font-size: var(--fs-h1); font-weight: var(--fw-bold); line-height: var(--lh-tight); letter-spacing: -0.01em; color: #fff; }
+.section-title { font-size: var(--fs-h1); font-weight: var(--fw-bold); line-height: var(--lh-tight); letter-spacing: -0.01em; color: var(--text-strong); }
 .section-title em { color: var(--accent); font-style: normal; }
 .section-lead { font-size: var(--fs-lead); color: var(--text-soft); line-height: var(--lh-snug); max-width: 60ch; }
 .section-head { display: flex; flex-direction: column; gap: var(--sp-3); margin-bottom: var(--sp-7); }
@@ -61,7 +64,7 @@ img, svg, video { display: block; max-width: 100%; }
 .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: var(--shadow-accent); }
 .btn-primary:hover { background: var(--accent-bright); }
 .btn-secondary { background: var(--surface-3); color: var(--text); border-color: var(--border-strong); }
-.btn-secondary:hover { border-color: var(--border-accent); color: #fff; }
+.btn-secondary:hover { border-color: var(--border-accent); color: var(--text-strong); }
 .btn:disabled, .btn:disabled:hover { background: transparent; border-color: var(--border); color: var(--text-dim); box-shadow: none; transform: none; cursor: not-allowed; }
 .btn-ghost { background: transparent; color: var(--text-soft); border-color: var(--border); }
 .btn-ghost:hover { border-color: var(--border-accent); color: var(--accent); }
@@ -76,9 +79,9 @@ img, svg, video { display: block; max-width: 100%; }
   border: 1px solid var(--border); color: var(--text-dim); background: var(--surface-2);
 }
 .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.badge-verified { color: var(--ok); border-color: rgba(78,201,138,0.4); background: var(--ok-soft); }
-.badge-standard { color: var(--blue); border-color: rgba(86,156,214,0.4); background: rgba(86,156,214,0.1); }
-.badge-beta     { color: var(--gold); border-color: rgba(220,220,170,0.4); background: rgba(220,220,170,0.08); }
+.badge-verified { color: var(--ok); border-color: rgb(var(--ok-rgb) / 0.4); background: var(--ok-soft); }
+.badge-standard { color: var(--blue); border-color: rgb(var(--blue-rgb) / 0.4); background: rgb(var(--blue-rgb) / 0.1); }
+.badge-beta     { color: var(--gold); border-color: rgb(var(--gold-rgb) / 0.4); background: rgb(var(--gold-rgb) / 0.08); }
 .badge-accent   { color: var(--accent); border-color: var(--border-accent); background: var(--accent-soft); }
 
 /* ── Cards ── */
@@ -94,7 +97,7 @@ img, svg, video { display: block; max-width: 100%; }
   background: var(--accent-soft); border: 1px solid var(--border-accent);
   margin-bottom: var(--sp-4);
 }
-.card h3 { font-size: var(--fs-h3); font-weight: var(--fw-sb); color: #fff; margin-bottom: var(--sp-2); }
+.card h3 { font-size: var(--fs-h3); font-weight: var(--fw-sb); color: var(--text-strong); margin-bottom: var(--sp-2); }
 .card p { color: var(--text-soft); font-size: var(--fs-sm); }
 
 /* Feature card with subtle accent top border on hover */
@@ -118,7 +121,7 @@ img, svg, video { display: block; max-width: 100%; }
   border-block: 1px solid var(--border); background: var(--surface-1);
 }
 .trust-item { display: inline-flex; align-items: center; gap: 8px; color: var(--text-soft); font-size: var(--fs-sm); }
-.trust-item strong { color: #fff; font-weight: var(--fw-sb); }
+.trust-item strong { color: var(--text-strong); font-weight: var(--fw-sb); }
 .trust-sep { width: 1px; height: 18px; background: var(--border-strong); }
 
 /* ── Verification table (STRIX signature, not competitor copy) ── */
@@ -145,7 +148,7 @@ img, svg, video { display: block; max-width: 100%; }
 /* ── Accordion (FAQ) ── */
 .accordion { border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
 .acc-item + .acc-item { border-top: 1px solid var(--border); }
-.acc-q { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; text-align: left; cursor: pointer; padding: 18px 20px; background: var(--surface-2); border: none; color: #fff; font-size: var(--fs-body); font-weight: var(--fw-med); font-family: var(--font-ui); }
+.acc-q { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; text-align: left; cursor: pointer; padding: 18px 20px; background: var(--surface-2); border: none; color: var(--text-strong); font-size: var(--fs-body); font-weight: var(--fw-med); font-family: var(--font-ui); }
 .acc-q:hover { background: var(--surface-3); }
 .acc-q .chev { transition: transform var(--dur) var(--ease); color: var(--accent); }
 .acc-item.open .acc-q .chev { transform: rotate(180deg); }
@@ -157,7 +160,7 @@ img, svg, video { display: block; max-width: 100%; }
 .media-frame {
   position: relative; border: 1px solid var(--border); border-radius: var(--r-lg);
   background:
-    radial-gradient(120% 120% at 50% 0%, rgba(78,201,176,0.06), transparent 60%),
+    radial-gradient(120% 120% at 50% 0%, rgb(var(--accent-rgb) / 0.06), transparent 60%),
     var(--surface-1);
   overflow: hidden;
 }
@@ -169,8 +172,8 @@ img, svg, video { display: block; max-width: 100%; }
   align-items: center; justify-content: center; gap: 10px; color: var(--text-mute);
   font-size: var(--fs-sm);
   background-image:
-    linear-gradient(rgba(78,201,176,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(78,201,176,0.04) 1px, transparent 1px);
+    linear-gradient(rgb(var(--accent-rgb) / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 .media-frame .ph .ico { font-size: 30px; opacity: 0.6; }
@@ -182,8 +185,8 @@ img, svg, video { display: block; max-width: 100%; }
 /* ── Pricing card ── */
 .price-card { display: flex; flex-direction: column; gap: var(--sp-4); }
 .price-card.featured { border-color: var(--border-accent); box-shadow: var(--shadow-accent); }
-.price-card .plan-name { font-size: var(--fs-h3); font-weight: var(--fw-sb); color: #fff; }
-.price-card .price { font-variant-numeric: tabular-nums; font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.4rem); font-weight: var(--fw-bold); color: #fff; }
+.price-card .plan-name { font-size: var(--fs-h3); font-weight: var(--fw-sb); color: var(--text-strong); }
+.price-card .price { font-variant-numeric: tabular-nums; font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.4rem); font-weight: var(--fw-bold); color: var(--text-strong); }
 .price-card .price small { display: block; margin-top: 4px; line-height: var(--lh-snug); font-size: var(--fs-sm); color: var(--text-dim); font-weight: var(--fw-reg); }
 .price-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .price-list li { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-sm); color: var(--text-soft); }
@@ -193,9 +196,9 @@ img, svg, video { display: block; max-width: 100%; }
 .plan-card { display: flex; flex-direction: column; gap: var(--sp-4); position: relative; }
 .plan-card.featured { border-color: var(--border-accent); box-shadow: var(--shadow-accent); }
 .plan-ribbon { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: 0.02em; color: var(--accent-ink); background: var(--accent); border-radius: var(--r-pill); padding: 3px 12px; font-weight: var(--fw-bold); white-space: nowrap; }
-.plan-name { font-size: var(--fs-h3); font-weight: var(--fw-sb); color: #fff; }
+.plan-name { font-size: var(--fs-h3); font-weight: var(--fw-sb); color: var(--text-strong); }
 .plan-tag { font-size: var(--fs-cap); color: var(--text-dim); }
-.plan-price { font-variant-numeric: tabular-nums; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); font-weight: var(--fw-bold); color: #fff; line-height: 1.1; }
+.plan-price { font-variant-numeric: tabular-nums; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); font-weight: var(--fw-bold); color: var(--text-strong); line-height: 1.1; }
 .plan-price .per { display: block; margin-top: 6px; line-height: var(--lh-snug); font-size: var(--fs-sm); color: var(--text-dim); font-weight: var(--fw-reg); }
 .plan-total { font-size: var(--fs-sm); color: var(--accent); font-variant-numeric: tabular-nums; min-height: 1.2em; }
 .plan-renew { font-size: var(--fs-cap); color: var(--warn); min-height: 1em; }
@@ -230,6 +233,16 @@ img, svg, video { display: block; max-width: 100%; }
 .nav-links a:hover::after { width: 100%; }
 .nav-links a.active { color: var(--accent); }
 .nav-links a.active::after { width: 100%; }
+/* Light header — crisper than the dark-derived defaults (user: menu text looked faint).
+   Links in body ink at semibold, near-opaque bar so scrolled content doesn't show
+   through; buttons don't inherit font-weight, so set it here. Dark unchanged. */
+:root[data-theme="light"] .nav { background: rgba(255,255,255,0.97); }
+:root[data-theme="light"] .nav-links a { color: var(--text); font-weight: var(--fw-sb); }
+:root[data-theme="light"] .nav-links a:hover { color: var(--text-strong); }
+:root[data-theme="light"] .nav-links a.active { color: var(--accent-bright); }
+:root[data-theme="light"] .nav-logo .logo-sub { color: var(--text-soft); }
+:root[data-theme="light"] .lang-btn { color: var(--text); font-weight: var(--fw-med); }
+:root[data-theme="light"] .theme-btn { font-weight: var(--fw-med); }
 .nav-right { display: flex; align-items: center; gap: var(--sp-3); }
 .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 22px; cursor: pointer; }
 
@@ -246,6 +259,35 @@ img, svg, video { display: block; max-width: 100%; }
 .lang-option.active { color: var(--accent); background: var(--accent-soft); }
 .lang-option .flag { font-size: 16px; }
 
+/* Colour theme selector (js/theme.js · site_theme_devplan.md) — sits left of the language selector */
+.theme-selector { position: relative; }
+.theme-btn { display: flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); font-size: var(--fs-cap); font-family: var(--font-ui); padding: 6px 11px; border-radius: var(--r-pill); cursor: pointer; transition: border-color var(--dur), color var(--dur), background var(--dur); white-space: nowrap; }
+.theme-btn:hover { border-color: var(--border-accent); color: var(--accent); }
+.theme-btn .arrow { font-size: 9px; color: var(--text-dim); transition: transform var(--dur); }
+.theme-btn.open .arrow { transform: rotate(180deg); }
+.theme-btn .theme-ico { display: none; color: var(--accent); flex-shrink: 0; }
+.theme-btn[data-pref="light"] .ico-light,
+.theme-btn[data-pref="dark"] .ico-dark,
+.theme-btn[data-pref="system"] .ico-system,
+.theme-btn:not([data-pref]) .ico-system { display: block; }
+.theme-dropdown { position: absolute; top: calc(100% + 6px); right: 0; background: var(--surface-3); border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; min-width: 168px; box-shadow: var(--shadow-2); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity var(--dur-fast), visibility var(--dur-fast), transform var(--dur-fast); z-index: 200; }
+.theme-dropdown.open { opacity: 1; visibility: visible; transform: translateY(0); }
+.theme-option { display: flex; align-items: center; gap: 10px; padding: 10px 14px; font-size: var(--fs-sm); color: var(--text-dim); cursor: pointer; transition: background var(--dur-fast), color var(--dur-fast); }
+.theme-option:hover, .theme-option:focus-visible { background: var(--accent-soft); color: var(--text); }
+.theme-option.active { color: var(--accent); background: var(--accent-soft); font-weight: var(--fw-sb); }
+.theme-option .theme-ico { flex-shrink: 0; }
+.btn-login, .btn-signup { white-space: nowrap; }
+/* Crowded desktop nav: icon-only theme button (the dropdown still names each option). */
+@media (max-width: 1440px) { .theme-btn-label { display: none; } .theme-btn { padding: 6px 9px; } }
+/* …and give the links a little less air so the tagline and "Log in" stay on one line. */
+@media (min-width: 761px) and (max-width: 1360px) { .nav-links { gap: 1.25rem; } }
+@media (max-width: 1300px) { .nav-logo .logo-sub { display: none; } }
+
+/* Wordmark follows the theme: the SVG's white fills/strokes are presentation
+   attributes, which any CSS rule outranks. */
+.logo-svg text, .logo-svg circle { fill: var(--text-strong); }
+.logo-svg rect { stroke: var(--text-strong); }
+
 /* ============================================================================
    FOOTER
    ============================================================================ */
@@ -253,7 +295,7 @@ img, svg, video { display: block; max-width: 100%; }
 .footer .container { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: var(--sp-6); }
 .footer-brand .nav-logo { font-size: 22px; display: flex; margin-top: -38.5px; }
 .footer-brand p { color: var(--text-dim); font-size: var(--fs-sm); margin-top: var(--sp-3); max-width: 34ch; }
-.footer-col h4 { color: #fff; font-size: var(--fs-sm); font-weight: var(--fw-sb); margin-bottom: var(--sp-3); }
+.footer-col h4 { color: var(--text-strong); font-size: var(--fs-sm); font-weight: var(--fw-sb); margin-bottom: var(--sp-3); }
 .footer-col a { display: block; color: var(--text-dim); font-size: var(--fs-sm); padding: 5px 0; transition: color var(--dur-fast); }
 .footer-col a:hover { color: var(--accent); }
 .footer-col a.footer-strong { color: var(--text); font-weight: var(--fw-bold); }
@@ -294,12 +336,29 @@ img, svg, video { display: block; max-width: 100%; }
   .footer-brand .nav-logo { margin-top: 0; }
   .footer-brand .footer-biz { line-height: var(--lh-body); }
 }
-@media (max-width: 760px) {
+/* Nav collapses to the ☰ menu below 1100px (was 760px): between 761–1099px the eight
+   links + auth + language (+ theme) did not fit and the language button sat off-screen
+   (measured 2026-12-03 at 800 · 1024 on HEAD — site_theme_devplan.md §5). */
+@media (max-width: 1100px) {
   .nav-links { position: fixed; inset: 64px 0 auto 0; flex-direction: column; gap: 0; background: var(--surface-glass); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: var(--sp-3) var(--gutter); transform: translateY(-12px); opacity: 0; visibility: hidden; transition: all var(--dur) var(--ease); }
   .nav-links.open { transform: none; opacity: 1; visibility: visible; }
-  .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--border); width: 100%; }
+  /* display:block — the links were inline, so this padding and full-width divider never applied. */
+  .nav-links a { display: block; padding: 12px 0; border-bottom: 1px solid var(--border); width: 100%; }
   .nav-links a::after { display: none; }
+  /* Opaque menu sheet (both themes). The parent .nav's own backdrop-filter stops this
+     one from blurring, so the translucent sheet let the page show through the links. */
+  .nav-links { background: var(--surface-2); box-shadow: var(--shadow-2); }
   .nav-toggle { display: block; }
+}
+@media (max-width: 760px) {
+  .theme-btn-label, .theme-btn .arrow { display: none; }
+  .theme-btn { padding: 7px 9px; }
+  /* Phone width: logo + auth + theme + language + menu must share 375px (site_theme_devplan.md §6). */
+  .nav .container { gap: var(--sp-2); }
+  .nav-right { gap: 6px; }
+  .nav-logo .logo-sub, #langLabel, .lang-btn .arrow { display: none; }
+  .lang-btn { padding: 7px 9px; }
+  .btn-login, .btn-signup { padding: 6px 10px; white-space: nowrap; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .footer .container { grid-template-columns: 1fr; }
 }
@@ -308,10 +367,10 @@ img, svg, video { display: block; max-width: 100%; }
    Legal pages (terms.html · privacy.html · refund.html)
    ============================================================================ */
 .legal-page { padding-top: calc(64px + var(--sp-7)); padding-bottom: var(--sp-8); }
-.legal-page h1 { font-size: var(--fs-h1); font-weight: var(--fw-bold); color: #fff; line-height: var(--lh-tight); margin-bottom: var(--sp-5); }
+.legal-page h1 { font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--text-strong); line-height: var(--lh-tight); margin-bottom: var(--sp-5); }
 .legal-notice { border: 1px solid var(--warn); border-radius: var(--r-sm); background: var(--warn-soft); color: var(--warn); font-size: var(--fs-sm); font-weight: var(--fw-sb); padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-6); }
 .legal-body { color: var(--text-soft); font-size: var(--fs-body); line-height: var(--lh-body); }
-.legal-body h2 { color: #fff; font-size: var(--fs-h3); font-weight: var(--fw-sb); margin: var(--sp-6) 0 var(--sp-3); }
+.legal-body h2 { color: var(--text-strong); font-size: var(--fs-h3); font-weight: var(--fw-sb); margin: var(--sp-6) 0 var(--sp-3); }
 .legal-body p { margin-bottom: var(--sp-3); }
 .legal-body ol, .legal-body ul { padding-left: var(--sp-5); margin-bottom: var(--sp-3); }
 .legal-body ol { list-style: decimal; }
@@ -325,7 +384,7 @@ html:not(:lang(ko)) .legal-body[lang="ko"] { display: none; }
 .legal-table-wrap { overflow-x: auto; margin-bottom: var(--sp-3); }
 .legal-body table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
 .legal-body th, .legal-body td { border: 1px solid var(--border-strong); padding: var(--sp-2) var(--sp-3); text-align: left; vertical-align: top; }
-.legal-body th { color: #fff; background: var(--surface-2); white-space: nowrap; }
+.legal-body th { color: var(--text-strong); background: var(--surface-2); white-space: nowrap; }
 
 /* ============================================================================
    Per-benchmark PDF preview (row → lightbox) — shared by any page that loads
@@ -333,7 +392,7 @@ html:not(:lang(ko)) .legal-body[lang="ko"] { display: none; }
    Single source: markup is injected by the script; only styling lives here.
    ============================================================================ */
 .dtable tbody tr.pdf-row { cursor: pointer; }
-.dtable tbody tr.pdf-row:hover, .dtable tbody tr.pdf-row:focus-visible { background: rgba(255,255,255,0.04); }
+.dtable tbody tr.pdf-row:hover, .dtable tbody tr.pdf-row:focus-visible { background: rgb(var(--ink-rgb) / 0.04); }
 .dtable tbody tr.pdf-row td:first-child::after {
   content: '↗'; display: inline-block; margin-left: 8px; opacity: 0.35; font-size: 0.9em;
 }
@@ -368,7 +427,7 @@ html:not(:lang(ko)) .legal-body[lang="ko"] { display: none; }
 .pdf-modal-pop, .pdf-modal-close { background: none; border: none; color: var(--dim); cursor: pointer; line-height: 1; padding: 0 4px; }
 .pdf-modal-pop { font-size: 15px; }
 .pdf-modal-close { font-size: 22px; }
-.pdf-modal-pop:hover, .pdf-modal-close:hover { color: #fff; }
+.pdf-modal-pop:hover, .pdf-modal-close:hover { color: var(--text-strong); }
 #pdfPreviewFrame { flex: 1; border: 0; width: 100%; background: #fff; }
 
 /* ============================================================================
@@ -379,12 +438,12 @@ html:not(:lang(ko)) .legal-body[lang="ko"] { display: none; }
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3);
   max-width: 100%; padding: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-5);
   border: 1px solid var(--border-accent); border-radius: var(--r-md);
-  background: linear-gradient(90deg, var(--accent-soft), rgba(86,156,214,0.08));
+  background: linear-gradient(90deg, var(--accent-soft), rgb(var(--blue-rgb) / 0.08));
   color: var(--text-soft); font-size: var(--fs-sm); line-height: var(--lh-snug);
   transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
 .report-notice:hover { border-color: var(--accent); }
-.report-notice strong { color: #fff; font-weight: var(--fw-sb); }
+.report-notice strong { color: var(--text-strong); font-weight: var(--fw-sb); }
 .report-notice .rn-tag { font-size: 11px; font-weight: var(--fw-bold); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); border-radius: 4px; padding: 1px 7px; }
 .report-notice .rn-cta { color: var(--accent-bright); font-weight: var(--fw-sb); white-space: nowrap; }
 
@@ -411,5 +470,60 @@ html:not(:lang(ko)) .legal-body[lang="ko"] { display: none; }
 .rp-meta td { color: var(--text-soft); }
 .rp-meta .sha { font-family: var(--font-mono); font-size: 12px; word-break: break-all; color: var(--text); }
 @media (max-width: 560px) { .rp-meta th { width: auto; display: block; border-bottom: 0; padding-bottom: 0; } .rp-meta td { display: block; } }
-.rp-warn { background: var(--warn-soft); border: 1px solid rgba(224,179,65,0.4); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); color: var(--text-soft); font-size: var(--fs-sm); line-height: var(--lh-snug); margin-top: var(--sp-4); }
+.rp-warn { background: var(--warn-soft); border: 1px solid rgb(var(--warn-rgb) / 0.4); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); color: var(--text-soft); font-size: var(--fs-sm); line-height: var(--lh-snug); margin-top: var(--sp-4); }
 .rp-fine { color: var(--text-mute); font-size: var(--fs-cap); line-height: var(--lh-snug); margin-top: var(--sp-3); }
+
+/* ============================================================================
+   LIGHT THEME — inline diagrams and charts (site_theme_devplan.md §5)
+   Calculator charts (tools/*.html) and page diagrams paint with the dark
+   palette as SVG presentation attributes (fill="#e6e6ef" …), often from JS
+   strings. A CSS rule outranks a presentation attribute, so mapping the
+   attribute values here re-inks every such SVG for light without touching
+   the drawing code. Dark is untouched (rules only match under data-theme=light).
+   Brand page assets are deliberate specimens — excluded.
+   ============================================================================ */
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#e6e6ef" i],
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#fff" i] { fill: var(--text); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#c3c3d4" i] { fill: var(--text-soft); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#9292a8" i] { fill: var(--text-dim); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#4ec9b0" i] { fill: var(--accent); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#569cd6" i],
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#8ec5f0" i] { fill: var(--blue); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#e0b341" i] { fill: var(--warn); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#e06c6c" i] { fill: var(--danger); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#4ec98a" i] { fill: var(--ok); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#10101e" i],
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#0f0f1d" i] { fill: var(--surface-1); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [fill="#16162a" i] { fill: var(--surface-2); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#e6e6ef" i] { stroke: var(--text); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#c3c3d4" i] { stroke: var(--text-soft); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#9292a8" i] { stroke: var(--text-dim); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#4ec9b0" i] { stroke: var(--accent); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#569cd6" i] { stroke: var(--blue); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#e0b341" i] { stroke: var(--warn); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#e06c6c" i] { stroke: var(--danger); }
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#4ec98a" i] { stroke: var(--ok); }
+/* dark "halo" outlines around chart points/labels → paper halo */
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#0d0d1a" i],
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#0b0b16" i],
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#090914" i],
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#08121c" i],
+:root[data-theme="light"] body:not([data-page="brand"]) svg:not(.logo-svg) [stroke="#10101e" i] { stroke: var(--surface-2); }
+/* Always-dark islands (tokens.css): re-read inherited text colour from the island's
+   own (dark) tokens — `color` inherits as a computed value from the light page. */
+:root[data-theme="light"] .theme-dark,
+:root[data-theme="light"] .vid-frame,
+:root[data-theme="light"] body[data-page="brand"] .stage:not(.light) { color: var(--text); }
+
+/* (#ffffff is deliberately not mapped: the wordmark uses it and has its own .logo-svg rule.) */
+
+/* Rich-text colour swatches in community posts — the dark palette is pastel and
+   unreadable on paper; same hues, deeper. Highlighter marks already carry dark ink. */
+:root[data-theme="light"] .cm-c-red    { color: #c62828; }
+:root[data-theme="light"] .cm-c-orange { color: #c25400; }
+:root[data-theme="light"] .cm-c-yellow { color: #8a6d00; }
+:root[data-theme="light"] .cm-c-green  { color: #2e7d32; }
+:root[data-theme="light"] .cm-c-blue   { color: #1565c0; }
+:root[data-theme="light"] .cm-c-indigo { color: #3949ab; }
+:root[data-theme="light"] .cm-c-purple { color: #7b1fa2; }
+:root[data-theme="light"] .cm-c-gray   { color: #616161; }

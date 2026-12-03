@@ -73,7 +73,7 @@ function renderRequests() {
           <span>${frEsc(r.author_name)}</span>
           <span>· ${frDate(r.created_at)}</span>
           ${r.admin_reply ? '<span class="req-replied">· 💬 Admin replied</span>' : ''}
-          ${r.is_hidden ? '<span style="color:#f48771">· hidden</span>' : ''}
+          ${r.is_hidden ? '<span style="color:var(--coral)">· hidden</span>' : ''}
         </div>
         <div class="req-excerpt">${frEsc(r.body)}</div>
       </div>

@@ -59,6 +59,13 @@
   var NAV_BASE = document.documentElement.getAttribute('data-nav-base') || './';
   function nav(file) { return NAV_BASE + file; }
 
+  /* Path back to the SITE ROOT (English root), declared by the page itself.
+     './' at the site root; '../' inside /ko/, /ja/, /zh/, /tools/, /verification/.
+     Used for English-only root pages (US code guides, free calculators) so links
+     always resolve cleanly from translated directories and subdirectories. */
+  var LANG_BASE = document.documentElement.getAttribute('data-lang-base') || './';
+  function root(file) { return LANG_BASE + file; }
+
   // Anchor that lives on the home page: use in-page hash when already home,
   // otherwise jump to index.html#hash.
   function home(hash) { return isHome ? ('#' + hash) : (nav('index.html') + '#' + hash); }
@@ -76,6 +83,14 @@
         '<circle cx="0" cy="72" r="7" fill="#ffffff"/><circle cx="72" cy="72" r="7" fill="#ffffff"/>' +
       '</g>' +
     '</svg>';
+
+  // Theme icons — static literals only (stroke = currentColor, so they follow the button colour).
+  var ICON_SUN  = '<svg class="theme-ico ico-light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>';
+  var ICON_MOON = '<svg class="theme-ico ico-dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';
+  var ICON_SYS  = '<svg class="theme-ico ico-system" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>';
 
   var NAV = '' +
     '<header class="nav" id="nav"><div class="container">' +
@@ -110,6 +125,18 @@
             '</div>' +
             '<a class="udrop-item" href="' + nav('account.html') + '">👤 <span data-i18n="nav.account">Account</span></a>' +
             '<button class="udrop-item logout" onclick="handleLogout()">🚪 <span data-i18n="auth.logout">Log out</span></button>' +
+          '</div>' +
+        '</div>' +
+        // Colour theme (wired by js/theme.js · site_theme_devplan.md). Static markup only.
+        '<div class="theme-selector" id="themeSelector">' +
+          '<button class="theme-btn" id="themeBtn" type="button" aria-haspopup="menu" aria-expanded="false" data-i18n-title="theme.label" title="Theme">' +
+            ICON_SUN + ICON_MOON + ICON_SYS +   // CSS shows the one matching data-pref
+            '<span class="theme-btn-label" data-i18n="theme.label">Theme</span><span class="arrow">▾</span>' +
+          '</button>' +
+          '<div class="theme-dropdown" id="themeDropdown" role="menu">' +
+            '<div class="theme-option" role="menuitemradio" tabindex="0" data-theme-opt="light">' + ICON_SUN + '<span data-i18n="theme.light">Light</span></div>' +
+            '<div class="theme-option" role="menuitemradio" tabindex="0" data-theme-opt="dark">' + ICON_MOON + '<span data-i18n="theme.dark">Dark</span></div>' +
+            '<div class="theme-option" role="menuitemradio" tabindex="0" data-theme-opt="system">' + ICON_SYS + '<span data-i18n="theme.system">System</span></div>' +
           '</div>' +
         '</div>' +
         '<div class="lang-selector" id="langSelector">' +
@@ -156,9 +183,13 @@
         '<a href="' + nav('verification.html') + '" data-i18n="nav.verification">Verification</a>' +
         '<a href="' + nav('ai.html') + '" data-i18n="nav.ai">AI</a>' +
         '<a href="' + nav('pricing.html') + '" data-i18n="nav.pricing">Pricing</a>' +
+        '<a href="' + escHtml(root('aci-318.html')) + '">ACI 318-19</a>' +
+        '<a href="' + escHtml(root('asce-7.html')) + '">ASCE 7-22</a>' +
+        '<a href="' + escHtml(root('aisc-360.html')) + '">AISC 360-22</a>' +
       '</div>' +
       '<div class="footer-col"><h4 data-i18n="foot.resources">Resources</h4>' +
         '<a href="' + nav('resources.html') + '" data-i18n="nav.resources">Resources</a>' +
+        '<a href="' + escHtml(root('tools/index.html')) + '">Free Calculators</a>' +
         '<a href="' + nav('community.html') + '" data-i18n="nav.community">Community</a>' +
         '<a href="' + home('download') + '" data-i18n="nav.download">Download</a>' +
       '</div>' +
@@ -294,6 +325,17 @@
   inject('site-nav', NAV);
   inject('site-footer', FOOTER);
   inject('site-modals', MODALS);
+
+  // Colour theme switcher. js/theme.js normally ran already in <head> (generated
+  // SEO:ANALYTICS block); if a page missed that tag, load it here as a fallback so
+  // the page still follows the visitor's choice (one late repaint, not a dead button).
+  if (window.STRIXTheme) {
+    window.STRIXTheme.wire();
+  } else {
+    var ts = document.createElement('script');
+    ts.src = root('js/theme.js');
+    document.head.appendChild(ts);
+  }
 
   // Install-warning help — one component, mounted under every download button
   // (<div data-install-help></div>). dl.warn.review is the "signing under review"
