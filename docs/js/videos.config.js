@@ -144,6 +144,11 @@ window.STRIX_VIDEOS = {
             "duration": "12:01"
           },
           {
+            "id": "VWAqGhMw2pw",
+            "title": "바닥진동 보행 평가 따라하기 — SCI P354 · 사용자 보행하중 F(t)",
+            "duration": "9:07"
+          },
+          {
             "id": "ut2Mjb7df64",
             "title": "말뚝 위치이탈 검토 따라하기 — 독립기초 현장시공 위치 재해석",
             "duration": "3:24"
@@ -232,6 +237,11 @@ window.STRIX_VIDEOS = {
             "id": "cjsOw7x-KiE",
             "title": "성능기반 내진설계 따라하기 — 공동주택 비선형 시간이력해석",
             "duration": "24:24"
+          },
+          {
+            "id": "_B9puPAEU_4",
+            "title": "시간하중 시간이력해석 따라하기 — 기계 하중 · 보행 · 이동 하중",
+            "duration": "7:16"
           },
           {
             "id": "wvbJ5yR26B8",
@@ -366,6 +376,11 @@ window.STRIX_VIDEOS = {
             "duration": "13:26"
           },
           {
+            "id": "3DZyiCA1G5k",
+            "title": "STRIX Floor Vibration from Walking Tutorial — SCI P354 and a Custom Walking Force F(t)",
+            "duration": "10:06"
+          },
+          {
             "id": "OKDtOKK9R7U",
             "title": "STRIX Mislocated Pile Review Tutorial — Isolated Pile Cap at As-Built Positions",
             "duration": "3:55"
@@ -454,6 +469,11 @@ window.STRIX_VIDEOS = {
             "id": "nEHyAxY0bQQ",
             "title": "STRIX Performance-Based Seismic Design Tutorial — Apartment Building Nonlinear Analysis",
             "duration": "26:11"
+          },
+          {
+            "id": "GtyGEOaU6RM",
+            "title": "STRIX Time Load History Analysis Tutorial — Machine Loads and Walking or Moving Loads",
+            "duration": "8:01"
           },
           {
             "id": "u7nZXeTmuT8",

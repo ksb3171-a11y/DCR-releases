@@ -6423,7 +6423,7 @@ window.__DECK__ = {
      "y": 611.2,
      "w": 532,
      "h": 111.1,
-     "html": "<div class=\"point dm-loose\"><div class=\"n\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-table\">\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"></path>\n  <path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\"></path>\n  <path d=\"M3 10h18\"></path>\n  <path d=\"M10 3v18\"></path>\n</svg></div><h3>설계대·지지력 판정</h3><p>주열대·중간대 설계대로 배근하고, 허용지지력 판정과 들뜸 절점을 표시합니다. 기둥 펀칭은 편심전단을 함께 봅니다.</p></div>",
+     "html": "<div class=\"point dm-loose\"><div class=\"n\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-table\">\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"></path>\n  <path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\"></path>\n  <path d=\"M3 10h18\"></path>\n  <path d=\"M10 3v18\"></path>\n</svg></div><h3>배근 간격·지지력 판정</h3><p>격자 칸 값으로 필요 배근 간격을 보이고, 허용지지력 판정과 들뜸 절점을 표시합니다. 기둥 펀칭은 편심전단을 함께 봅니다.</p></div>",
      "id": "e8"
     }
    ]
