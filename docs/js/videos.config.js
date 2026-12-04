@@ -34,6 +34,16 @@ window.STRIX_VIDEOS = {
             "duration": "6:12"
           },
           {
+            "id": "vgZWqNwaMIM",
+            "title": "STRIX 등가정적 지진하중 따라하기 — KDS 41 17 00 지진하중 마법사 · 고유주기",
+            "duration": "3:30"
+          },
+          {
+            "id": "uLlylq2gB9A",
+            "title": "STRIX 풍하중 자동 생성 따라하기 — KDS 41 12 00 풍하중 마법사 · 대상 하중케이스",
+            "duration": "4:30"
+          },
+          {
             "id": "TUAxAw2IwPc",
             "title": "철골 가새골조 설계 따라하기 — 모델링 · 강도검토",
             "duration": "12:59"
@@ -234,6 +244,11 @@ window.STRIX_VIDEOS = {
             "duration": "8:13"
           },
           {
+            "id": "c0kQGDPCnt0",
+            "title": "STRIX 지진파 가져오기 · 스케일링 따라하기 — 범용 가져오기 · Auto Scale · REQPY 매칭",
+            "duration": "5:32"
+          },
+          {
             "id": "cjsOw7x-KiE",
             "title": "성능기반 내진설계 따라하기 — 공동주택 비선형 시간이력해석",
             "duration": "24:24"
@@ -264,6 +279,16 @@ window.STRIX_VIDEOS = {
             "id": "tRiri0Xd8JY",
             "title": "STRIX RC Frame Structural Analysis Tutorial — 3-Story Modeling and Results",
             "duration": "6:45"
+          },
+          {
+            "id": "kF4y-etlYxE",
+            "title": "STRIX Equivalent Static Seismic Load Tutorial — KDS 41 17 00 Seismic Wizard and Fundamental Period",
+            "duration": "4:37"
+          },
+          {
+            "id": "DWPRZZsou0Y",
+            "title": "STRIX Wind Load Generation Tutorial — KDS 41 12 00 Wind Wizard and Target Load Cases",
+            "duration": "5:33"
           },
           {
             "id": "UGkFrbLngz4",
@@ -464,6 +489,11 @@ window.STRIX_VIDEOS = {
             "id": "hFdGKWInp5c",
             "title": "STRIX Nonlinear Time History Analysis Tutorial — RC Column",
             "duration": "8:39"
+          },
+          {
+            "id": "5UEsUJL7yS0",
+            "title": "STRIX Ground Motion Import & Scaling Tutorial — Universal Import, Auto Scale, and REQPY Matching",
+            "duration": "7:11"
           },
           {
             "id": "nEHyAxY0bQQ",
