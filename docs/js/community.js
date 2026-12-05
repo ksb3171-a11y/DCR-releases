@@ -21,7 +21,7 @@
     { id: 'qna',     icon: '❓', answer: true },
     { id: 'free',    icon: '💬' },
     { id: 'info',    icon: '📚' },
-    { id: 'inhouse', icon: '🧰' }
+    { id: 'inhouse', icon: '🔌' }   // 2026-12-06 사용자 — 「인하우스 프로그램 공유」 → 「MCP 사용법 공유」(id 는 DB 제약 · 기존 글 때문에 그대로)
   ];
   var BOARD_MAP = {}; BOARDS.forEach(function (b) { BOARD_MAP[b.id] = b; });
 
