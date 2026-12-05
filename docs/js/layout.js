@@ -99,6 +99,7 @@
       '<ul class="nav-links" id="navLinks">' +
         '<li><a href="' + nav('product.html') + '" data-nav="product" data-i18n="nav.product">Product</a></li>' +
         '<li><a href="' + nav('verification.html') + '" data-nav="verification" data-i18n="nav.verification">Verification</a></li>' +
+        '<li><a href="' + escHtml(root('tools/index.html')) + '" data-nav="tools" data-i18n="nav.tools">Tools</a></li>' +
         '<li><a href="' + nav('ai.html') + '" data-nav="ai" data-i18n="nav.ai">AI</a></li>' +
         '<li><a href="' + nav('pricing.html') + '" data-nav="pricing" data-i18n="nav.pricing">Pricing</a></li>' +
         '<li><a href="' + nav('resources.html') + '" data-nav="resources" data-i18n="nav.resources">Resources</a></li>' +

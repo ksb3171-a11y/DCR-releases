@@ -110,6 +110,12 @@
     .cross-card .cc-tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
     .cross-card .cc-link { color: var(--accent); font-size: var(--fs-sm); font-weight: var(--fw-sb); margin-top: auto; padding-top: var(--sp-2); }
     @media (max-width: 820px) { .cross-grid { grid-template-columns: 1fr; } }
+
+    .app-shots { display: grid; gap: var(--sp-6); margin-top: var(--sp-8); }
+    .app-shots h3 { color: var(--text-strong); }
+    .app-shot { margin: 0; }
+    .app-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface-1); }
+    .app-shot figcaption { margin-top: var(--sp-2); font-size: var(--fs-cap); color: var(--text-dim); }
   </style>
 </head>
 <body data-page="product">
@@ -243,6 +249,20 @@
           <span>• ASCE 7-22 Load &amp; Combination Setup Walkthrough Video (coming soon)</span>
         </div>
       </article>
+    </div>
+
+    <div class="app-shots reveal">
+      <h3>Inside STRIX — 5-story RC walkthrough model</h3>
+      <figure class="app-shot">
+        <img src="assets/us/asce-seismic-elf.webp" width="1055" height="664" loading="lazy" decoding="async"
+             alt="STRIX Equivalent Static Seismic Load window for ASCE/SEI 7-22 §12.8 showing the design response spectrum, SDS 1.0, SD1 0.6, Seismic Design Category D, R = 6, T = 0.442 s, Cs = 0.1667 and base shear 755.07 kip in each direction" />
+        <figcaption>Equivalent Lateral Force procedure (ASCE/SEI 7-22 §12.8): S<sub>DS</sub> = 1.0, S<sub>D1</sub> = 0.6, SDC D, R = 6, T = 0.442 s, C<sub>s</sub> = 0.1667 and V = 755.07 kip per direction, with ±5% accidental torsion load cases created automatically.</figcaption>
+      </figure>
+      <figure class="app-shot">
+        <img src="assets/us/asce-story-drift.webp" width="1436" height="499" loading="lazy" decoding="async"
+             alt="STRIX Story Drift result table for ASCE 7-22 with δ = Cd·δe/Ie, Cd = 5, Ie = 1, allowable drift ratio 0.020 and PASS verdicts for every story in X and Y" />
+        <figcaption>Story drift per ASCE 7-22 §12.8.6: δ = C<sub>d</sub>·δ<sub>e</sub>/I<sub>e</sub> (C<sub>d</sub> = 5, I<sub>e</sub> = 1) against Δ<sub>a</sub>/h<sub>sx</sub> = 0.020, with δ<sub>max</sub>/δ<sub>avg</sub> reported for the torsional irregularity check.</figcaption>
+      </figure>
     </div>
   </div>
 </section>

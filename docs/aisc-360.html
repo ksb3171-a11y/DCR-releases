@@ -110,6 +110,12 @@
     .cross-card .cc-tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
     .cross-card .cc-link { color: var(--accent); font-size: var(--fs-sm); font-weight: var(--fw-sb); margin-top: auto; padding-top: var(--sp-2); }
     @media (max-width: 820px) { .cross-grid { grid-template-columns: 1fr; } }
+
+    .app-shots { display: grid; gap: var(--sp-6); margin-top: var(--sp-8); }
+    .app-shots h3 { color: var(--text-strong); }
+    .app-shot { margin: 0; }
+    .app-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface-1); }
+    .app-shot figcaption { margin-top: var(--sp-2); font-size: var(--fs-cap); color: var(--text-dim); }
   </style>
 </head>
 <body data-page="product">
@@ -243,6 +249,20 @@
           <span>• AISC 360-22 Modeling &amp; Optimization Walkthrough Video (coming soon)</span>
         </div>
       </article>
+    </div>
+
+    <div class="app-shots reveal">
+      <h3>Inside STRIX — 2-story steel walkthrough model</h3>
+      <figure class="app-shot">
+        <img src="assets/us/aisc-steel-optimizer.webp" width="1021" height="425" loading="lazy" decoding="async"
+             alt="STRIX Steel Member Optimization window under AISC 360-22 listing lighter W-shape candidates in lb/ft for an overstressed W12X26 beam, sorted by weight within a target DCR range of 0.65 to 0.90" />
+        <figcaption>Steel Member Optimization: an overstressed W12X26 beam (DCR 3.243, governed by lateral-torsional buckling) gets AISC W-shape candidates sorted by weight in lb/ft within a target DCR range of 0.65–0.90.</figcaption>
+      </figure>
+      <figure class="app-shot">
+        <img src="assets/us/aisc-steel-check.webp" width="1765" height="281" loading="lazy" decoding="async"
+             alt="STRIX Steel Check Result under AISC 360-22 LRFD with φb = φc = 0.90 showing W10X49, W14X48 and HSS members with LTB, flexure, shear, axial and P-M ratios, all OK" />
+        <figcaption>Steel Check Result after optimization and re-analysis: AISC 360-22 LRFD lateral-torsional buckling, flexure, shear, axial, P-M interaction and deflection ratios for W-shape and HSS members — all four section groups OK (max DCR 0.946).</figcaption>
+      </figure>
     </div>
   </div>
 </section>

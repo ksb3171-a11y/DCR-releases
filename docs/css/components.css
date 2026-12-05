@@ -280,7 +280,7 @@ img, svg, video { display: block; max-width: 100%; }
 /* Crowded desktop nav: icon-only theme button (the dropdown still names each option). */
 @media (max-width: 1440px) { .theme-btn-label { display: none; } .theme-btn { padding: 6px 9px; } }
 /* …and give the links a little less air so the tagline and "Log in" stay on one line. */
-@media (min-width: 761px) and (max-width: 1360px) { .nav-links { gap: 1.25rem; } }
+@media (min-width: 761px) and (max-width: 1360px) { .nav-links { gap: 1.05rem; } }
 @media (max-width: 1300px) { .nav-logo .logo-sub { display: none; } }
 
 /* Wordmark follows the theme: the SVG's white fills/strokes are presentation
@@ -339,7 +339,7 @@ img, svg, video { display: block; max-width: 100%; }
 /* Nav collapses to the ☰ menu below 1100px (was 760px): between 761–1099px the eight
    links + auth + language (+ theme) did not fit and the language button sat off-screen
    (measured 2026-12-03 at 800 · 1024 on HEAD — site_theme_devplan.md §5). */
-@media (max-width: 1100px) {
+@media (max-width: 1160px) {
   .nav-links { position: fixed; inset: 64px 0 auto 0; flex-direction: column; gap: 0; background: var(--surface-glass); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: var(--sp-3) var(--gutter); transform: translateY(-12px); opacity: 0; visibility: hidden; transition: all var(--dur) var(--ease); }
   .nav-links.open { transform: none; opacity: 1; visibility: visible; }
   /* display:block — the links were inline, so this padding and full-width divider never applied. */
