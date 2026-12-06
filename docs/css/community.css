@@ -234,6 +234,8 @@ mark[class^="cm-hl-"] { color: #1a1a1a; border-radius: 2px; padding: 0 1px; }
 .cm-al-center { text-align: center; }
 .cm-al-right { text-align: right; }
 .cm-img.cm-w25 { width: 25%; } .cm-img.cm-w50 { width: 50%; } .cm-img.cm-w75 { width: 75%; } .cm-img.cm-w100 { width: 100%; }
+/* 폭을 정한 그림은 높이 상한(520 · 댓글 320)을 풀어 원본 비율을 지킨다 — 상한이 남으면 폭은 % 그대로, 높이만 잘려 그림이 옆으로 늘어난다(2026-12-06) */
+.cm-img.cm-w25, .cm-img.cm-w50, .cm-img.cm-w75, .cm-img.cm-w100 { max-height: none; }
 .cm-img.cm-ia-center { margin-left: auto; margin-right: auto; }
 .cm-img.cm-ia-right { margin-left: auto; margin-right: 0; }
 .cm-tbl { border-collapse: collapse; margin: var(--sp-2) 0; max-width: 100%; display: block; overflow-x: auto; }
