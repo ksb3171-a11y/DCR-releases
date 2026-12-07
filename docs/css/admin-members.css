@@ -230,7 +230,8 @@
 .mdash .ai-limits{background:var(--md-s2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
 .mdash .ai-limits h3{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--accent);display:flex;align-items:center;gap:8px}
 .mdash .ai-limits h3 .note{font-weight:400;color:var(--text-mute)}
-.mdash .ai-form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mdash .ai-limits .ai-lim-hint{margin-top:8px;font-size:12px;color:var(--text-mute)}
+.mdash .ai-form-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .mdash .ai-field{display:flex;flex-direction:column;gap:4px}
 .mdash .ai-field label{font-size:12px;color:var(--text-dim)}
 .mdash .ai-field input[type=number]{background:var(--md-in);border:1px solid var(--border-strong);border-radius:8px;color:var(--text);font:12px var(--font-mono);padding:7px 10px;outline:none;width:100%}

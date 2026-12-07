@@ -95,7 +95,10 @@
       ai_k_calls: '총 호출 수 (최근 30일)', ai_k_callsSub: '최근 30일 누적 {krw} · ${usd}',
       ai_k_feat: '기능별 호출 분포', ai_k_featNone: '호출 기록 없음',
       ai_k_status: '현재 운영 상태', ai_st_ok: '정상 운영', ai_st_stop: '긴급 중지됨',
-      ai_k_limSub: '일 {d}회 · 월 {m}회 · 회사 {o}',
+      ai_k_limSub: '일 {d} · 월 {m} · 회사 {o} · 개인 {s}', ai_unl: '무제한',
+      ai_upBlocked: '🚨 이번 달 OpenRouter 가 키 한도 · 크레딧 부족으로 Free AI 호출 {n}건을 막았습니다(마지막 {at}). 사용자에게는 「일시적으로 사용할 수 없음」 으로 보입니다 — OpenRouter 키 한도 · 잔액을 확인하십시오.',
+      ai_capAlert30: '⚠ 이번 달 Free AI 비용이 운영사 전체 월 상한의 {pct}% 입니다 ({cost} / {cap}).',
+      ai_capAlert80: '🚨 이번 달 Free AI 비용이 운영사 전체 월 상한의 {pct}% 입니다 ({cost} / {cap}). 상한에 닿으면 모든 사용자의 Free AI 가 멈춥니다 — 상위 사용자를 확인하거나 상한을 올리십시오.',
       ai_f_chatbot: '챗봇 (chatbot)', ai_f_command: '명령 (command)', ai_f_reviewQuick: '빠른검토', ai_f_chatTitle: '제목요약',
       ai_t_org: '고객사(회사)별 사용량', ai_t_orgNote: '{m} · 상한 80% 이상 경고 강조',
       ai_t_user: '상위 사용자', ai_t_userNote: '{m} 기준',
@@ -104,7 +107,8 @@
       ai_emptyOrg: '해당 월 고객사 사용 기록이 없습니다', ai_emptyUser: '해당 월 사용자 호출 기록이 없습니다',
       ai_lim_title: '한도 & 비상 차단 설정', ai_lim_note: '저장 즉시 게이트웨이 서버에 반영됩니다',
       ai_in_daily: '개인 일 한도 (회)', ai_in_monthly: '개인 월 한도 (회)',
-      ai_in_orgCap: '고객사당 월 상한 (원)', ai_in_globalCap: '운영사 전체 월 상한 (원)',
+      ai_in_orgCap: '고객사당 월 상한 (원)', ai_in_soloCap: '개인(회사 없음) 월 상한 (원)', ai_in_globalCap: '운영사 전체 월 상한 (원)',
+      ai_lim_hint: '개인 일 · 월 한도와 고객사 · 개인 월 상한은 0 = 무제한입니다. 개인 한도는 AI 호출 수로 셉니다 — AI Prompt 명령 하나는 도구 단계마다 여러 번(보통 2~5회) 부릅니다. 사용자에게는 한도의 80 % 에 닿을 때부터 남은 횟수가 보입니다. 운영사 전체 월 상한은 1,000원 이상이어야 합니다(사고 대비 안전망).',
       ai_in_stop: '긴급 중지 (모든 Free AI 호출 즉시 차단)',
       ai_save: '설정 저장', ai_saving: '저장 중…', ai_saved: 'AI 한도 설정을 저장했습니다',
       ai_invalid: '한도 값은 0 이상의 정수로 입력하세요',
@@ -185,7 +189,10 @@
       ai_k_calls: 'Total calls (last 30d)', ai_k_callsSub: '30d total {krw} · ${usd}',
       ai_k_feat: 'Calls by feature', ai_k_featNone: 'No calls yet',
       ai_k_status: 'Gateway status', ai_st_ok: 'Operational', ai_st_stop: 'Emergency stopped',
-      ai_k_limSub: 'Daily {d} · Monthly {m} · Org {o}',
+      ai_k_limSub: 'Daily {d} · Monthly {m} · Org {o} · Solo {s}', ai_unl: 'Unlimited',
+      ai_upBlocked: '🚨 This month OpenRouter blocked {n} Free AI call(s) for key-limit / credit reasons (last {at}). Users only see "temporarily unavailable" — check the OpenRouter key limit and balance.',
+      ai_capAlert30: '⚠ Free AI cost this month is {pct}% of the global monthly cap ({cost} / {cap}).',
+      ai_capAlert80: '🚨 Free AI cost this month is {pct}% of the global monthly cap ({cost} / {cap}). At the cap, Free AI stops for every user — check the top users or raise the cap.',
       ai_f_chatbot: 'chatbot', ai_f_command: 'command', ai_f_reviewQuick: 'reviewQuick', ai_f_chatTitle: 'chatTitle',
       ai_t_org: 'Usage by company', ai_t_orgNote: '{m} · ≥80% highlighted',
       ai_t_user: 'Top users', ai_t_userNote: 'Month {m}',
@@ -194,7 +201,8 @@
       ai_emptyOrg: 'No company usage recorded for this month', ai_emptyUser: 'No user calls recorded for this month',
       ai_lim_title: 'Limits & Emergency Stop', ai_lim_note: 'Applied immediately on the gateway server',
       ai_in_daily: 'User daily limit (calls)', ai_in_monthly: 'User monthly limit (calls)',
-      ai_in_orgCap: 'Org monthly cap (KRW)', ai_in_globalCap: 'Global monthly cap (KRW)',
+      ai_in_orgCap: 'Org monthly cap (KRW)', ai_in_soloCap: 'Solo (no org) monthly cap (KRW)', ai_in_globalCap: 'Global monthly cap (KRW)',
+      ai_lim_hint: 'For the user daily / monthly limits and the org / solo monthly caps, 0 = unlimited. User limits count AI calls — one AI Prompt command makes several calls, one per tool step (usually 2–5). Users see what is left only once they reach 80 % of a limit. The global monthly cap must be at least 1,000 KRW (safety net).',
       ai_in_stop: 'Emergency stop (immediately block all Free AI calls)',
       ai_save: 'Save limits', ai_saving: 'Saving…', ai_saved: 'AI limits saved',
       ai_invalid: 'Enter non-negative integers for all limits',
@@ -1409,6 +1417,9 @@
     return Math.round(v).toLocaleString(L === 'ko' ? 'ko-KR' : 'en-US');
   }
   function fmtKrw(n) { return t('ai_won', { n: fmtNum(n) }); }
+  // 0 이하 한도 = 무제한 (20261206_ai_free_unlimited.sql)
+  function fmtLimCnt(n) { return Number(n) > 0 ? t('ai_cnt', { n: fmtNum(n) }) : t('ai_unl'); }
+  function fmtLimKrw(n) { return Number(n) > 0 ? fmtKrw(n) : t('ai_unl'); }
   function fmtUsd(n) {
     var v = Number(n);
     if (!isFinite(v)) return '0.00';
@@ -1517,6 +1528,16 @@
       if (ai.errSummary) h += '<div class="banner err">' + esc(ai.errSummary) + '</div>';
       if (ai.errOrg && ai.errOrg !== ai.errSummary) h += '<div class="banner err">' + esc(ai.errOrg) + '</div>';
     }
+    // 관리자 전용 — OpenRouter 키 한도 · 크레딧 부족으로 막힌 호출(사용자에게는 「일시적으로 사용할 수 없음」 만 보인다)
+    var blockedN = s ? (Number(s.upstream_blocked_month) || 0) : 0;
+    if (blockedN > 0) {
+      h += '<div class="banner err">' + esc(t('ai_upBlocked', { n: fmtNum(blockedN), at: s.upstream_blocked_last ? new Date(s.upstream_blocked_last).toLocaleString(L === 'ko' ? 'ko-KR' : 'en-US') : '–' })) + '</div>';
+    }
+    // 관리자 전용 — 운영사 전체 월 상한의 30 % · 80 % 도달 알림(사용자 화면에는 상한 · 횟수를 보이지 않는다 · 2026-12-06)
+    if (s && globalCap > 0 && capPct >= 30) {
+      h += '<div class="banner' + (capPct >= 80 ? ' err' : '') + '">' +
+        esc(t(capPct >= 80 ? 'ai_capAlert80' : 'ai_capAlert30', { pct: capPct.toFixed(1), cost: fmtKrw(monthCost), cap: fmtKrw(globalCap) })) + '</div>';
+    }
 
     // 요약 카드 4개
     h += '<div class="kpis ai-kpis">';
@@ -1550,7 +1571,7 @@
       h += '<div class="v">–</div>';
     }
     h += '</div>' +
-      '<div class="sub" style="margin-top:8px">' + esc(s ? t('ai_k_limSub', { d: fmtNum(s.daily_limit), m: fmtNum(s.monthly_limit), o: fmtKrw(s.org_cap_krw) }) : (ai.loading ? t('loading') : '–')) + '</div>' +
+      '<div class="sub" style="margin-top:8px">' + esc(s ? t('ai_k_limSub', { d: fmtLimCnt(s.daily_limit), m: fmtLimCnt(s.monthly_limit), o: fmtLimKrw(s.org_cap_krw), s: s.solo_cap_krw != null ? fmtLimKrw(s.solo_cap_krw) : '–' }) : (ai.loading ? t('loading') : '–')) + '</div>' +
     '</div>';
     h += '</div>';
 
@@ -1574,9 +1595,9 @@
       h += '<tr><td colspan="4" class="empty">' + esc(t('ai_emptyOrg')) + '</td></tr>';
     } else {
       orgs.forEach(function (o) {
-        var cap = Number(o.cap_krw) || 10000;
+        var cap = o.cap_krw != null && isFinite(Number(o.cap_krw)) ? Number(o.cap_krw) : 10000;
         var cost = Number(o.cost_krw) || 0;
-        var pct = o.pct_used != null ? Number(o.pct_used) : (cap > 0 ? cost / cap * 100 : 0);
+        var pct = cap > 0 ? (o.pct_used != null ? Number(o.pct_used) : cost / cap * 100) : 0;
         var cls = pct >= 95 ? 'danger' : pct >= 80 ? 'warn' : '';
         var rowCls = cls ? (cls + '-row') : '';
         var bw = Math.min(100, Math.max(0, Math.round(pct)));
@@ -1585,8 +1606,8 @@
           '<td class="num">' + esc(fmtNum(o.calls)) + '</td>' +
           '<td class="num">' + esc(fmtKrw(cost)) + '</td>' +
           '<td><span class="ai-pct"><span class="ai-pbar"><i class="' + esc(cls) + '" style="width:' + esc(bw) + '%"></i></span>' +
-            '<span class="num pv ' + esc(cls) + '">' + esc(pct.toFixed(1) + '%') + '</span>' +
-            '<span class="af num">(' + esc(fmtKrw(cap)) + ')</span></span></td>' +
+            '<span class="num pv ' + esc(cls) + '">' + esc(cap > 0 ? pct.toFixed(1) + '%' : '–') + '</span>' +
+            '<span class="af num">(' + esc(fmtLimKrw(cap)) + ')</span></span></td>' +
         '</tr>';
       });
     }
@@ -1626,6 +1647,9 @@
     var dLim = s && s.daily_limit != null ? s.daily_limit : 50;
     var mLim = s && s.monthly_limit != null ? s.monthly_limit : 500;
     var oCap = s && s.org_cap_krw != null ? s.org_cap_krw : 10000;
+    // solo_cap_krw 가 없으면 새 SQL(20261206) 미적용 — 칸을 비워 두고 저장 때 보내지 않는다
+    var hasSolo = !!(s && s.solo_cap_krw != null);
+    var sCap = hasSolo ? s.solo_cap_krw : '';
     var gCap = s && s.global_cap_krw != null ? s.global_cap_krw : 100000;
     h += '<div class="ai-limits">' +
       '<h3>⚙ ' + esc(t('ai_lim_title')) + '<span class="note">' + esc(t('ai_lim_note')) + '</span></h3>' +
@@ -1636,9 +1660,12 @@
           '<input type="number" min="0" step="1" class="ai-in-monthly" value="' + esc(mLim) + '"' + (isDis ? ' disabled' : '') + '></div>' +
         '<div class="ai-field"><label>' + esc(t('ai_in_orgCap')) + '</label>' +
           '<input type="number" min="0" step="1000" class="ai-in-orgcap" value="' + esc(oCap) + '"' + (isDis ? ' disabled' : '') + '></div>' +
+        '<div class="ai-field"><label>' + esc(t('ai_in_soloCap')) + '</label>' +
+          '<input type="number" min="0" step="1000" class="ai-in-solocap" value="' + esc(sCap) + '"' + (isDis || !hasSolo ? ' disabled' : '') + '></div>' +
         '<div class="ai-field"><label>' + esc(t('ai_in_globalCap')) + '</label>' +
           '<input type="number" min="0" step="1000" class="ai-in-globalcap" value="' + esc(gCap) + '"' + (isDis ? ' disabled' : '') + '></div>' +
       '</div>' +
+      '<div class="note ai-lim-hint">' + esc(t('ai_lim_hint')) + '</div>' +
       '<div class="ai-form-foot">' +
         '<label class="ai-stop-chk' + (stopped ? ' on' : '') + '"><input type="checkbox" class="ai-in-stop"' + (stopped ? ' checked' : '') + (isDis ? ' disabled' : '') + '> ' +
           '<span>' + esc(t('ai_in_stop')) + '</span></label>' +
@@ -1682,8 +1709,11 @@
     var monthly = parseNonNegInt(box.querySelector('.ai-in-monthly'));
     var orgCap = parseNonNegInt(box.querySelector('.ai-in-orgcap'));
     var globalCap = parseNonNegInt(box.querySelector('.ai-in-globalcap'));
+    var soloEl = box.querySelector('.ai-in-solocap');
+    var sendSolo = !!(soloEl && !soloEl.disabled);
+    var soloCap = sendSolo ? parseNonNegInt(soloEl) : 0;
     var stop = !!box.querySelector('.ai-in-stop').checked;
-    if (!isFinite(daily) || !isFinite(monthly) || !isFinite(orgCap) || !isFinite(globalCap)) {
+    if (!isFinite(daily) || !isFinite(monthly) || !isFinite(orgCap) || !isFinite(globalCap) || !isFinite(soloCap)) {
       ai.saveMsg = t('ai_invalid'); ai.saveErr = true;
       toast(ai.saveMsg, true); renderAi(); return;
     }
@@ -1691,13 +1721,15 @@
     if (stop && !wasStopped && !window.confirm(t('ai_confirmStop'))) return;
     ai.saving = true; ai.saveMsg = ''; ai.saveErr = false;
     renderAi();
-    var r = await sb.rpc('admin_update_ai_limits', {
+    var args = {
       p_daily_limit: daily,
       p_monthly_limit: monthly,
       p_org_cap_krw: orgCap,
       p_global_cap_krw: globalCap,
       p_emergency_stop: stop
-    }).then(function (res) { return res; }, function (e) { return { error: e }; });
+    };
+    if (sendSolo) args.p_solo_cap_krw = soloCap;
+    var r = await sb.rpc('admin_update_ai_limits', args).then(function (res) { return res; }, function (e) { return { error: e }; });
     if (!root) return;
     ai.saving = false;
     if (r.error) {

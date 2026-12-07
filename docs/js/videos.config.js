@@ -89,9 +89,9 @@ window.STRIX_VIDEOS = {
             "duration": "4:38"
           },
           {
-            "id": "WDFHpJl5si8",
+            "id": "0kFThAFiffI",
             "title": "판 요소 바닥하중 입력 따라하기 — Add Plate",
-            "duration": "5:22"
+            "duration": "7:05"
           },
           {
             "id": "KPKIWPODIYs",
@@ -109,14 +109,14 @@ window.STRIX_VIDEOS = {
             "duration": "3:32"
           },
           {
-            "id": "ywNcSayW4x0",
+            "id": "1Q1AMH_QfAI",
             "title": "우클릭 메뉴 모델링 따라하기 — 단면 · 재료 · 두께 · 지점 바꾸기",
-            "duration": "7:51"
+            "duration": "9:35"
           },
           {
-            "id": "tfgBzwc7Pjc",
+            "id": "aS8EjQETteM",
             "title": "슬래브 설계 따라하기 — 배근 설계 · Slab Design",
-            "duration": "2:13"
+            "duration": "3:36"
           },
           {
             "id": "KMqiRYmnk9k",
@@ -129,9 +129,9 @@ window.STRIX_VIDEOS = {
             "duration": "3:37"
           },
           {
-            "id": "KEQrDlXuMZ4",
+            "id": "S_2TYACMmmk",
             "title": "비구조요소 내진설계 따라하기 — 설비 · 앵커 검토",
-            "duration": "8:08"
+            "duration": "9:39"
           },
           {
             "id": "h3_-oXS1Qyo",
@@ -229,24 +229,24 @@ window.STRIX_VIDEOS = {
             "duration": "8:18"
           },
           {
-            "id": "HbW4ImYW3pI",
+            "id": "sZZn3judCIM",
             "title": "푸시오버 해석 따라하기 — RC 기둥",
-            "duration": "7:44"
+            "duration": "9:25"
           },
           {
-            "id": "VxxWV_ACWsc",
+            "id": "XG-FCpVnHko",
             "title": "푸시오버 해석 따라하기 — RC 골조",
-            "duration": "8:12"
+            "duration": "9:53"
           },
           {
-            "id": "1zP425b0RnM",
+            "id": "yM0VIKo96IQ",
             "title": "비선형 시간이력해석 따라하기 — RC 기둥",
-            "duration": "8:13"
+            "duration": "9:45"
           },
           {
-            "id": "c0kQGDPCnt0",
+            "id": "GIycnoPRzJU",
             "title": "STRIX 지진파 가져오기 · 스케일링 따라하기 — 범용 가져오기 · Auto Scale · REQPY 매칭",
-            "duration": "5:32"
+            "duration": "6:06"
           },
           {
             "id": "cjsOw7x-KiE",
@@ -336,9 +336,9 @@ window.STRIX_VIDEOS = {
             "duration": "5:06"
           },
           {
-            "id": "AAMHMnjwPb4",
+            "id": "xmG51yf7DVU",
             "title": "STRIX Plate Elements and Floor Loads Tutorial — Add Plate",
-            "duration": "5:40"
+            "duration": "7:52"
           },
           {
             "id": "uW-5eX1dZ6I",
@@ -356,14 +356,14 @@ window.STRIX_VIDEOS = {
             "duration": "3:50"
           },
           {
-            "id": "qztkqwrr3Fo",
+            "id": "VaPT_D8Jhcw",
             "title": "STRIX Right-Click Menu Modeling Tutorial — Change Sections, Materials, Thickness and Supports",
-            "duration": "7:59"
+            "duration": "10:10"
           },
           {
-            "id": "bmpG1Ciet84",
+            "id": "QbDVcD-_tgM",
             "title": "STRIX RC Slab Design Tutorial — Reinforcement Design",
-            "duration": "2:29"
+            "duration": "4:12"
           },
           {
             "id": "5tcmeTRvbOU",
@@ -376,9 +376,9 @@ window.STRIX_VIDEOS = {
             "duration": "3:46"
           },
           {
-            "id": "ySYq1K1Qahk",
+            "id": "haB_dy4ZMk4",
             "title": "STRIX Nonstructural Component Seismic Design Tutorial — Equipment and Anchorage",
-            "duration": "8:49"
+            "duration": "10:57"
           },
           {
             "id": "9cfcG7QUvbQ",
@@ -476,24 +476,24 @@ window.STRIX_VIDEOS = {
             "duration": "8:49"
           },
           {
-            "id": "msNKdLXjWHg",
+            "id": "J57rYAX_a6k",
             "title": "Pushover Analysis Tutorial — RC Column",
-            "duration": "8:12"
+            "duration": "10:19"
           },
           {
-            "id": "LXDS2HvqbWU",
+            "id": "Cw3xTBmn3U4",
             "title": "Pushover Analysis Tutorial — RC Frame",
-            "duration": "8:51"
+            "duration": "11:03"
           },
           {
-            "id": "hFdGKWInp5c",
+            "id": "78NzimJOdjY",
             "title": "STRIX Nonlinear Time History Analysis Tutorial — RC Column",
-            "duration": "8:39"
+            "duration": "10:46"
           },
           {
-            "id": "5UEsUJL7yS0",
+            "id": "xQ5IzdXzYqE",
             "title": "STRIX Ground Motion Import & Scaling Tutorial — Universal Import, Auto Scale, and REQPY Matching",
-            "duration": "7:11"
+            "duration": "7:09"
           },
           {
             "id": "nEHyAxY0bQQ",
@@ -548,9 +548,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:11"
           },
           {
-            "id": "OeYJW1wQRRs",
+            "id": "E8gslGf_bBI",
             "title": "판요소 슬래브 생성 (Add Plate)",
-            "duration": "1:29"
+            "duration": "1:32"
           },
           {
             "id": "YDyzilrlpF0",
@@ -573,8 +573,8 @@ window.STRIX_VIDEOS = {
             "duration": "1:06"
           },
           {
-            "id": "cvetBwyLF24",
-            "title": "단면 강성 수정계수 (Sec. Stiff)",
+            "id": "zP9if1yM-zk",
+            "title": "단면 · 부재 강성 수정계수",
             "duration": "1:07"
           },
           {
@@ -593,9 +593,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:17"
           },
           {
-            "id": "vVyHUk1nyu4",
+            "id": "gcEIJOz4CXE",
             "title": "층 정의 (Story)",
-            "duration": "0:53"
+            "duration": "1:05"
           },
           {
             "id": "QfE-XvJpV4o",
@@ -643,9 +643,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:02"
           },
           {
-            "id": "K2DhpMjnB34",
+            "id": "4bGEmHCA-Ro",
             "title": "선부재·벽체 병합 (Merge)",
-            "duration": "0:42"
+            "duration": "0:43"
           },
           {
             "id": "d7AMxYcKGEM",
@@ -753,9 +753,9 @@ window.STRIX_VIDEOS = {
             "duration": "0:57"
           },
           {
-            "id": "DD8v6ExBzUQ",
+            "id": "Fimvxcq5ddA",
             "title": "슬래브 하중의 벽체 전달",
-            "duration": "0:57"
+            "duration": "2:05"
           },
           {
             "id": "pT1BPxO196Q",
@@ -768,9 +768,9 @@ window.STRIX_VIDEOS = {
             "duration": "0:51"
           },
           {
-            "id": "27HZ41v1mA0",
+            "id": "YYV-K-LAQDw",
             "title": "풍하중 (Wind Load)",
-            "duration": "1:11"
+            "duration": "1:12"
           },
           {
             "id": "d6SC8vnkeLQ",
@@ -783,7 +783,7 @@ window.STRIX_VIDEOS = {
             "duration": "0:42"
           },
           {
-            "id": "oI5snw3qX-w",
+            "id": "L7CzQ8Lr-mY",
             "title": "등가정적 지진하중 (Equiv. Static)",
             "duration": "1:21"
           },
@@ -798,7 +798,7 @@ window.STRIX_VIDEOS = {
             "duration": "1:09"
           },
           {
-            "id": "A92rbL87rIQ",
+            "id": "hfL7O1--Lac",
             "title": "지층 입력(Soil Profile)",
             "duration": "1:25"
           },
@@ -808,14 +808,14 @@ window.STRIX_VIDEOS = {
             "duration": "1:01"
           },
           {
-            "id": "XZlJt-z7Bq8",
+            "id": "gEfeSOPYjIc",
             "title": "해석 제어 (Analysis Ctrl)",
-            "duration": "0:55"
+            "duration": "0:57"
           },
           {
-            "id": "ycjBJYtwDwc",
+            "id": "_VpRjoGHo1Y",
             "title": "고유치(모드) 해석 (Eigenvalue)",
-            "duration": "0:40"
+            "duration": "0:39"
           },
           {
             "id": "e1G0SOX4-3E",
@@ -953,7 +953,7 @@ window.STRIX_VIDEOS = {
             "duration": "1:00"
           },
           {
-            "id": "cyYTAk3HPGs",
+            "id": "8dpZRvVS9YQ",
             "title": "전이구간 상세검토 부재 지정 (Transfer Detail)",
             "duration": "1:29"
           },
@@ -983,14 +983,14 @@ window.STRIX_VIDEOS = {
             "duration": "1:02"
           },
           {
-            "id": "8bK99JwHn-Q",
+            "id": "84370UphiuM",
             "title": "RC 보·기둥·벽체 강도검토",
             "duration": "1:08"
           },
           {
-            "id": "OvCKBhgZIdA",
+            "id": "1_jxPCvTAbA",
             "title": "철골 부재 강도검토",
-            "duration": "1:00"
+            "duration": "1:04"
           },
           {
             "id": "QIKv5yhd3zs",
@@ -1018,9 +1018,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:02"
           },
           {
-            "id": "7kyO0dUSdYs",
+            "id": "2nh_L3zVZUE",
             "title": "매트기초 판해석",
-            "duration": "1:15"
+            "duration": "1:14"
           },
           {
             "id": "uFIWh_yUFHk",
@@ -1038,34 +1038,34 @@ window.STRIX_VIDEOS = {
             "duration": "1:51"
           },
           {
-            "id": "N027v3-0HYE",
+            "id": "i8FFNro0c1c",
             "title": "RC 설계패드",
             "duration": "0:53"
           },
           {
-            "id": "6XJztEI91Go",
+            "id": "U9v0Tg0fhFw",
             "title": "강구조 설계패드 (Steel)",
             "duration": "1:04"
           },
           {
-            "id": "OIcC1M68oxo",
+            "id": "ARbU6jo3RzU",
             "title": "PC·PSC 설계패드 (PC/PSC)",
             "duration": "0:51"
           },
           {
-            "id": "ySJ-cdNeGLQ",
+            "id": "YtwdFR2OjF8",
             "title": "기타 구조검토 설계패드 (Misc)",
             "duration": "0:59"
           },
           {
-            "id": "NN8CSUxL73U",
+            "id": "5cjRDi0vOp4",
             "title": "비선형 전역 옵션 (Global Options)",
-            "duration": "1:17"
+            "duration": "1:16"
           },
           {
-            "id": "qT1VrsBO16Q",
+            "id": "Ce3r3yD0fVo",
             "title": "비선형 RC 재료 (RC Material)",
-            "duration": "1:29"
+            "duration": "1:30"
           },
           {
             "id": "YRNJpi3mSkc",
@@ -1078,9 +1078,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:02"
           },
           {
-            "id": "xuEp28T1yZE",
+            "id": "4TsS5bTpvuE",
             "title": "조적 채움벽 정의 (Infill Define)",
-            "duration": "1:26"
+            "duration": "1:27"
           },
           {
             "id": "WVo5zxUPo_8",
@@ -1093,9 +1093,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:01"
           },
           {
-            "id": "SPiHNi7LNkg",
+            "id": "JP_CmJsFwDA",
             "title": "감쇠장치 관리 (Damper)",
-            "duration": "1:44"
+            "duration": "1:49"
           },
           {
             "id": "_HG8XKoDwc0",
@@ -1103,9 +1103,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:10"
           },
           {
-            "id": "yY09nNjqQpU",
+            "id": "vH0sWfnB1dU",
             "title": "1차 평가 결과 (Results)",
-            "duration": "1:33"
+            "duration": "1:35"
           },
           {
             "id": "6YEQJUYvf8Y",
@@ -1113,7 +1113,7 @@ window.STRIX_VIDEOS = {
             "duration": "0:52"
           },
           {
-            "id": "DyR22Uq0-rA",
+            "id": "C1iaajIEjIY",
             "title": "푸시오버 하중케이스 (Push. Load Case)",
             "duration": "1:31"
           },
@@ -1123,9 +1123,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:11"
           },
           {
-            "id": "cNrtBX6wW7k",
+            "id": "jJlJTj5OsSU",
             "title": "푸시오버 역량곡선 (V-D) (Pushover Curve)",
-            "duration": "1:40"
+            "duration": "1:49"
           },
           {
             "id": "ySsqctr-6O8",
@@ -1148,9 +1148,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:08"
           },
           {
-            "id": "nEI8KCt3xOU",
+            "id": "OoWI0iWOGpQ",
             "title": "다지점(코너/편심) 층간변위 검토 (Story Drift Check)",
-            "duration": "1:46"
+            "duration": "2:00"
           },
           {
             "id": "VUODL2h42d0",
@@ -1163,19 +1163,19 @@ window.STRIX_VIDEOS = {
             "duration": "1:22"
           },
           {
-            "id": "MSqxuIUZEsE",
+            "id": "DVPLU86f0Xc",
             "title": "벽체 재료변형률 검토 (Wall Strain Check)",
-            "duration": "1:19"
+            "duration": "1:22"
           },
           {
-            "id": "1m7ZhEixbOw",
+            "id": "zDiX3LEV1z8",
             "title": "벽체 전단 검토 (Wall Shear Check)",
-            "duration": "1:21"
+            "duration": "1:24"
           },
           {
-            "id": "VLZ0qemZIJY",
+            "id": "fQBjZYzjL8I",
             "title": "연결보 소성회전각 검토 (Coupling Beam Check)",
-            "duration": "1:21"
+            "duration": "1:25"
           },
           {
             "id": "F5BsREnFaCY",
@@ -1205,7 +1205,7 @@ window.STRIX_VIDEOS = {
           {
             "id": "JMikKy3y7qY",
             "title": "보행 유발 바닥진동 평가 (Floor Vibration)",
-            "duration": "1:26"
+            "duration": "1:29"
           },
           {
             "id": "oNHCh8LlNcI",
@@ -1270,7 +1270,7 @@ window.STRIX_VIDEOS = {
           {
             "id": "alJjn5imEwA",
             "title": "전처리 테이블 (Pre-Process Tables)",
-            "duration": "1:01"
+            "duration": "1:04"
           },
           {
             "id": "lRKfKJ7wcA0",
@@ -1310,12 +1310,12 @@ window.STRIX_VIDEOS = {
           {
             "id": "_i9XI-EeYHY",
             "title": "STRIX AI CAD",
-            "duration": "1:42"
+            "duration": "1:45"
           },
           {
             "id": "cZYKF-yhN9g",
             "title": "표시 옵션과 화면 모드",
-            "duration": "1:03"
+            "duration": "1:18"
           },
           {
             "id": "iHFy2IkKCG4",
@@ -1335,7 +1335,7 @@ window.STRIX_VIDEOS = {
           {
             "id": "O8zgGV1PMVs",
             "title": "선택과 표시 범위",
-            "duration": "1:39"
+            "duration": "1:38"
           },
           {
             "id": "bY_gx5Cfuxw",
@@ -1370,9 +1370,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:15"
           },
           {
-            "id": "2xBWT9VaXoo",
+            "id": "hvELlE6R1Nk",
             "title": "Add Plate",
-            "duration": "1:37"
+            "duration": "1:41"
           },
           {
             "id": "-DZDmbjhNyQ",
@@ -1395,8 +1395,8 @@ window.STRIX_VIDEOS = {
             "duration": "1:08"
           },
           {
-            "id": "kJIADQ9qSh0",
-            "title": "Section Stiffness Modifiers (Sec. Stiff)",
+            "id": "91gOBZYnPFA",
+            "title": "Section and Member Stiffness Modifiers",
             "duration": "1:21"
           },
           {
@@ -1415,9 +1415,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:17"
           },
           {
-            "id": "mKXq1YPFGOk",
+            "id": "ntUuy3XcH7c",
             "title": "Story (Floor Level) Definition",
-            "duration": "0:57"
+            "duration": "1:08"
           },
           {
             "id": "iqsonFH4eE4",
@@ -1465,9 +1465,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:03"
           },
           {
-            "id": "bOYSQZCONwU",
+            "id": "tb1bqpn_I9Y",
             "title": "Merge Line Elements and Wall Panels",
-            "duration": "0:44"
+            "duration": "0:45"
           },
           {
             "id": "h6GofTSW63w",
@@ -1575,9 +1575,9 @@ window.STRIX_VIDEOS = {
             "duration": "0:58"
           },
           {
-            "id": "pt8khKSG_ek",
+            "id": "sEU1c4CaY4M",
             "title": "Slab to Wall",
-            "duration": "0:58"
+            "duration": "2:09"
           },
           {
             "id": "ZGTI3KTXnP0",
@@ -1590,9 +1590,9 @@ window.STRIX_VIDEOS = {
             "duration": "0:52"
           },
           {
-            "id": "lrBY5CvzA3o",
+            "id": "4eqzWICYVNA",
             "title": "Wind Load",
-            "duration": "1:19"
+            "duration": "1:21"
           },
           {
             "id": "Gi6vfG3hyic",
@@ -1605,7 +1605,7 @@ window.STRIX_VIDEOS = {
             "duration": "0:49"
           },
           {
-            "id": "Bu5iIGVIqE4",
+            "id": "UJuymPpTIG8",
             "title": "Equivalent Static Seismic (Equiv. Static)",
             "duration": "1:30"
           },
@@ -1620,7 +1620,7 @@ window.STRIX_VIDEOS = {
             "duration": "1:14"
           },
           {
-            "id": "RM3dxYWMmbs",
+            "id": "43IhFnLyMgE",
             "title": "Soil Profile",
             "duration": "1:39"
           },
@@ -1630,12 +1630,12 @@ window.STRIX_VIDEOS = {
             "duration": "1:08"
           },
           {
-            "id": "HHmZNuq_1ts",
+            "id": "2PmPjxEbhdE",
             "title": "Analysis Control (Analysis Ctrl)",
-            "duration": "0:58"
+            "duration": "1:04"
           },
           {
-            "id": "S9zf84UT_8E",
+            "id": "iQtCZynwrk0",
             "title": "Eigenvalue (Modal) Analysis",
             "duration": "0:42"
           },
@@ -1775,9 +1775,9 @@ window.STRIX_VIDEOS = {
             "duration": "1:04"
           },
           {
-            "id": "XCgARYtxUqk",
+            "id": "YBKmAxnKM8o",
             "title": "Transfer Detail Members",
-            "duration": "1:32"
+            "duration": "1:31"
           },
           {
             "id": "-XHqhcsmvhE",
@@ -1805,14 +1805,14 @@ window.STRIX_VIDEOS = {
             "duration": "1:09"
           },
           {
-            "id": "m7-BbDPsF9M",
+            "id": "JtELApngIWc",
             "title": "RC Beam, Column, and Wall Check",
             "duration": "1:19"
           },
           {
-            "id": "eGn3-PZp6D0",
+            "id": "qB2_tFsK1eM",
             "title": "Steel Member Design Check",
-            "duration": "1:11"
+            "duration": "1:15"
           },
           {
             "id": "N_eUo1OSMII",
@@ -1840,7 +1840,7 @@ window.STRIX_VIDEOS = {
             "duration": "1:14"
           },
           {
-            "id": "kJITtFnCwOM",
+            "id": "ng0rZDLkAcg",
             "title": "Mat Foundation Plate Analysis",
             "duration": "1:21"
           },
@@ -1860,34 +1860,34 @@ window.STRIX_VIDEOS = {
             "duration": "2:05"
           },
           {
-            "id": "qmdVvsgYwO0",
+            "id": "3AlgymggD8U",
             "title": "RC DesignPad",
             "duration": "1:03"
           },
           {
-            "id": "wOPdInmLwjg",
+            "id": "aaSh1qsoImM",
             "title": "Steel DesignPad",
             "duration": "1:26"
           },
           {
-            "id": "XkCn6-YeJUs",
+            "id": "wWZxqyqSA7s",
             "title": "PC/PSC DesignPad",
             "duration": "0:58"
           },
           {
-            "id": "TVDc0LSc0Uw",
+            "id": "RqpLRgrI6VA",
             "title": "Miscellaneous DesignPad",
             "duration": "1:10"
           },
           {
-            "id": "tEgi-M_1wRc",
+            "id": "vPWMpMjF9rg",
             "title": "Nonlinear Global Options",
-            "duration": "1:23"
+            "duration": "1:22"
           },
           {
-            "id": "_mEOKqXyGDk",
+            "id": "4xsfKEl-fLg",
             "title": "Nonlinear RC Material",
-            "duration": "1:36"
+            "duration": "1:37"
           },
           {
             "id": "ilXiqXctNac",
@@ -1898,11 +1898,6 @@ window.STRIX_VIDEOS = {
             "id": "5Gv8EAGlO6M",
             "title": "Nonlinear Masonry Material",
             "duration": "1:09"
-          },
-          {
-            "id": "xxBbupPsgTg",
-            "title": "Infill Define",
-            "duration": "1:38"
           },
           {
             "id": "-IPSXLaDodI",
@@ -1917,7 +1912,7 @@ window.STRIX_VIDEOS = {
           {
             "id": "VxRe7u9agm4",
             "title": "Damper Manager",
-            "duration": "1:49"
+            "duration": "1:55"
           },
           {
             "id": "IepFPQVb7ZY",
@@ -1927,7 +1922,7 @@ window.STRIX_VIDEOS = {
           {
             "id": "VpMn-gu2pJ0",
             "title": "First Evaluation Results",
-            "duration": "1:46"
+            "duration": "1:47"
           },
           {
             "id": "pAvylqP-g-I",
@@ -1947,7 +1942,7 @@ window.STRIX_VIDEOS = {
           {
             "id": "Cjxrx1FyHU8",
             "title": "STRIX Pushover Capacity Curve (V-D) (Pushover Curve)",
-            "duration": "1:54"
+            "duration": "2:05"
           },
           {
             "id": "AGA5ysDgteQ",
@@ -1972,7 +1967,7 @@ window.STRIX_VIDEOS = {
           {
             "id": "j1liuS4MF8c",
             "title": "Story Drift Check (Multi-Point / Corner)",
-            "duration": "1:54"
+            "duration": "2:10"
           },
           {
             "id": "XRHcvFWIefc",
@@ -1987,17 +1982,17 @@ window.STRIX_VIDEOS = {
           {
             "id": "FSl2sJg2lEI",
             "title": "Wall Strain Check (Material Strain)",
-            "duration": "1:33"
+            "duration": "1:37"
           },
           {
             "id": "VaguWM28l_s",
             "title": "Wall Shear Check",
-            "duration": "1:32"
+            "duration": "1:37"
           },
           {
             "id": "5579IziEwa0",
             "title": "Coupling Beam Check (Plastic Rotation)",
-            "duration": "1:32"
+            "duration": "1:37"
           },
           {
             "id": "o8IYcC8s7Js",
@@ -2027,7 +2022,7 @@ window.STRIX_VIDEOS = {
           {
             "id": "IgNlXqBsOBE",
             "title": "Floor Vibration Assessment",
-            "duration": "1:36"
+            "duration": "1:39"
           },
           {
             "id": "mA_ZHbUH4e8",
@@ -2092,7 +2087,7 @@ window.STRIX_VIDEOS = {
           {
             "id": "hVtO1s9Z3HQ",
             "title": "Pre-Process Tables",
-            "duration": "1:05"
+            "duration": "1:08"
           },
           {
             "id": "NcDyvPSMZiM",
@@ -2132,12 +2127,12 @@ window.STRIX_VIDEOS = {
           {
             "id": "obHDngdUTF4",
             "title": "STRIX AI CAD",
-            "duration": "1:47"
+            "duration": "1:50"
           },
           {
             "id": "yjNBHtlNYN0",
             "title": "Display Options and View Modes",
-            "duration": "1:08"
+            "duration": "1:24"
           },
           {
             "id": "vvNep4ripss",

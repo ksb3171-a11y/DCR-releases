@@ -43,6 +43,38 @@
   var _editingCommentId = null;                  // detail screen: comment being edited in place
   var _detailDraft = null;                       // { pid, reply, comment } carried across renderDetail()'s Loading… wipe
 
+  // ── 목록 페이지 나누기 ─────────────────────────────────────────────────────────
+  //  목록은 community_post_list 가 한 번에(최대 500행) 주므로 화면에서 자른다(SQL 에 쪽 인자가 없다).
+  //  고정 글(📌)은 쪽 수에 넣지 않고 **매 쪽 맨 위**에 보인다 — 공지는 몇 쪽을 보든 보여야 하고,
+  //  쪽마다 일반 글 수가 고른 값과 같아야 「10개씩」 이 거짓말이 안 된다.
+  //  주소 = #b/<게시판> (1쪽) · #b/<게시판>/<n> (n≥2). 고른 글 수는 이 브라우저에 기억한다.
+  var PAGE_SIZES = [10, 20, 50, 100];
+  var PAGE_SIZE_KEY = 'strix.cm.pageSize';
+  var _pageSize = readPageSize();
+  var _page = 1;
+  var _lastPage = {};      // boardId → 마지막으로 본 쪽 (상세·작성에서 돌아올 때)
+  var _listFor = null;     // 화면에 떠 있는 목록 자료가 어느 게시판 것인가
+  var _loadSeq = 0;        // 늦게 온 응답이 다른 게시판 목록을 덮지 않게
+  var _softNav = false;    // 같은 게시판 안에서 쪽만 바뀐 이동 — 다시 받지 않는다
+  function readPageSize() {
+    var n = 0;
+    try { n = Number(window.localStorage.getItem(PAGE_SIZE_KEY)); } catch (e) {}
+    return PAGE_SIZES.indexOf(n) >= 0 ? n : PAGE_SIZES[0];
+  }
+  function parsePage(s) {
+    if (!s || !/^\d{1,6}$/.test(s)) return 1;
+    var n = Number(s);
+    return n >= 1 ? n : 1;
+  }
+  function boardHash(boardId, page) { return '#b/' + boardId + (page > 1 ? '/' + page : ''); }
+  // 상세·작성에서 돌아갈 주소 — 그 게시판에서 마지막으로 본 쪽
+  function boardBack(boardId) { return BOARD_MAP[boardId] ? boardHash(boardId, _lastPage[boardId] || 1) : '#hub'; }
+  function boardListHash(h) { var m = /^b\/([^/]+)(?:\/|$)/.exec(h); return m ? m[1] : null; }
+  // 사전에 {n} 같은 자리표를 두고 숫자를 넣는다(언어마다 어순이 달라 이어 붙이지 않는다)
+  function ctf(key, fallback, vals) {
+    return ct(key, fallback).replace(/\{(\w+)\}/g, function (m, k) { return vals && k in vals ? String(vals[k]) : m; });
+  }
+
   // ── helpers ──────────────────────────────────────────────────────────────────
   function ct(key, fallback) {
     var dict = (window.T && window.T[window.currentLang]) || {};
@@ -585,7 +617,8 @@
     cancelRead();
     var h = (location.hash || '#hub').replace(/^#/, '');
     var parts = h.split('/');
-    if (parts[0] === 'b' && BOARD_MAP[parts[1]]) return renderBoard(parts[1]);
+    var soft = _softNav; _softNav = false;
+    if (parts[0] === 'b' && BOARD_MAP[parts[1]]) return renderBoard(parts[1], parsePage(parts[2]), soft);
     if (parts[0] === 'p' && parts[1]) return renderDetail(parts[1]);
     if (parts[0] === 'new' && BOARD_MAP[parts[1]]) return renderNew(parts[1]);
     return renderHub();
@@ -645,8 +678,18 @@
   }
 
   // ── BOARD LIST ────────────────────────────────────────────────────────────────
-  function renderBoard(boardId) {
+  function renderBoard(boardId, page, soft) {
+    _page = page || 1;
+    _lastPage[boardId] = _page;
+    // 같은 게시판 안에서 쪽만 넘겼고 그 목록이 화면에 떠 있으면 다시 받지 않는다.
+    // 언어 전환 · 로그인 변화 · 다른 화면에서 돌아오기는 soft 가 아니므로 전부 다시 그린다.
+    if (soft && _listFor === boardId && _curBoard === boardId && document.getElementById('cmList')) {
+      renderPostList(boardId);
+      scrollToListTop();
+      return;
+    }
     _curBoard = boardId;
+    _listFor = null;
     var b = BOARD_MAP[boardId];
     var el = app(); if (!el) return;
     var canWrite = !b.adminOnly || isAdmin();
@@ -657,8 +700,17 @@
       '</div>' +
       '<div class="cm-bhead"><span class="cm-bico">' + b.icon + '</span>' +
         '<h2 class="cm-btitle">' + esc(bLabel(boardId)) + '</h2></div>' +
-      '<div class="cm-list" id="cmList"><div class="cm-empty">' + esc(ct('comm.loading', 'Loading…')) + '</div></div>';
+      '<div class="cm-listbar" id="cmListBar"></div>' +
+      '<div class="cm-list" id="cmList"><div class="cm-empty">' + esc(ct('comm.loading', 'Loading…')) + '</div></div>' +
+      '<nav class="cm-pager" id="cmPager" aria-label="' + esc(ct('comm.pager', 'Pages')) + '"></nav>';
     loadPosts(boardId);
+  }
+
+  function scrollToListTop() {
+    var h = document.querySelector('.cm-bhead');
+    if (!h) return;
+    var top = h.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight) h.scrollIntoView({ block: 'start' });
   }
 
   // 목록 — 남의 비밀글은 🔒 한 줄(제목·작성자를 서버가 가린다), 남의 숨긴 보고는 행이 없다(error_report_devplan.md §4-9).
@@ -675,29 +727,118 @@
     if (!window._sb) return;
     var b = BOARD_MAP[boardId];
     var args = { p_board: boardId, p_by_votes: !!b.vote };
+    var seq = ++_loadSeq;
+    // 이 응답이 아직 화면의 그 게시판 목록 것인가 — 늦게 온 응답이 다른 화면 · 게시판을 덮지 않게
+    function current() { return seq === _loadSeq && _curBoard === boardId && !!document.getElementById('cmList'); }
     var q = window._sb.rpc('community_post_list', args).then(function (res) {
       return (res && res.error) ? legacyPostQuery(boardId) : res;
     });
     q.then(function (res) {
+      if (!current()) return;
       if (res && res.error) { listMsg(esc(ct('comm.loadFail', 'Failed to load.')) + ' ' + esc(res.error.message)); return; }
       _posts = (res && res.data) || [];
       _myVotes = new Set();
       if (window._user && b.vote && _posts.length) {
         window._sb.from('community_votes').select('post_id').eq('user_id', window._user.id)
-          .then(function (v) { if (v && v.data) v.data.forEach(function (x) { _myVotes.add(x.post_id); }); renderPostList(boardId); });
+          .then(function (v) {
+            if (!current()) return;
+            if (v && v.data) v.data.forEach(function (x) { _myVotes.add(x.post_id); });
+            _listFor = boardId;
+            renderPostList(boardId);
+          });
       } else {
+        _listFor = boardId;
         renderPostList(boardId);
       }
     });
   }
 
-  function listMsg(html) { var l = document.getElementById('cmList'); if (l) l.innerHTML = '<div class="cm-empty">' + html + '</div>'; }
+  function listMsg(html) {
+    var l = document.getElementById('cmList'); if (l) l.innerHTML = '<div class="cm-empty">' + html + '</div>';
+    var bar = document.getElementById('cmListBar'); if (bar) bar.innerHTML = '';
+    var pager = document.getElementById('cmPager'); if (pager) pager.innerHTML = '';
+  }
+
+  // 목록 머리 — 전체 글 수 · 쪽 위치 · 쪽당 글 수 드롭다운
+  //   보간하는 값은 숫자 · 상수라도 전부 esc() 를 거친다(check:site-html-escape 래칫 — 기준선을 올리지 않는다)
+  function listBarHtml(total, pages) {
+    var parts = [
+      '<span class="cm-ltotal">' + esc(ctf('comm.totalPosts', 'Total {n}', { n: total })) +
+        (pages > 1 ? ' · ' + esc(ctf('comm.pageOf', 'Page {p} of {n}', { p: _page, n: pages })) : '') + '</span>',
+      '<label class="cm-psize">' + esc(ct('comm.perPage', 'Posts per page')) + ' <select onchange="STRIX_CM.setPageSize(this.value)">'
+    ];
+    PAGE_SIZES.forEach(function (n) {
+      parts.push('<option value="' + esc(n) + '"' + (n === _pageSize ? ' selected' : '') + '>' + esc(n) + '</option>');
+    });
+    parts.push('</select></label>');
+    return parts.join('');
+  }
+
+  // 쪽 번호 — 처음 · 끝 · 현재 ±2, 사이는 … . 진짜 링크라 뒤로가기 · 새 탭 · 새로고침이 그대로 된다
+  //   label · cls 는 이스케이프 전 원문으로 받는다(여기서 한 번만 esc)
+  function pagerHtml(boardId, page, pages) {
+    if (pages <= 1) return '';
+    function link(n, label, cls) {
+      return '<a class="cm-pg' + (cls ? ' ' + esc(cls) : '') + '" href="' + esc(boardHash(boardId, n)) + '">' + esc(label) + '</a>';
+    }
+    function off(label, cls) { return '<span class="cm-pg off ' + esc(cls) + '" aria-disabled="true">' + esc(label) + '</span>'; }
+    var prevL = '‹ ' + ct('comm.prev', 'Prev'), nextL = ct('comm.next', 'Next') + ' ›';
+    // 🚨 클래스 이름에 'nav' 를 쓰지 말 것 — 사이트 머리(.nav, position:fixed)의 전역 규칙이 걸려 버튼이 화면 꼭대기로 뜬다(실측)
+    var out = [page > 1 ? link(page - 1, prevL, 'step') : off(prevL, 'step')];
+    var last = 0;
+    for (var n = 1; n <= pages; n++) {
+      if (n !== 1 && n !== pages && Math.abs(n - page) > 2) continue;
+      if (last && n - last > 1) out.push('<span class="cm-pg gap" aria-hidden="true">…</span>');
+      // far = 현재 ±2 쪽. 좁은 폭에서는 숨기는데(CSS), 숨겨서 「1 3」 처럼 구멍이 나는 자리(2 쪽 · 끝-1 쪽)에는
+      // 좁은 폭에서만 보이는 … 를 함께 둔다
+      var far = n !== 1 && n !== pages && Math.abs(n - page) === 2;
+      if (far && (n === 2 || n === pages - 1)) out.push('<span class="cm-pg gap mgap" aria-hidden="true">…</span>');
+      out.push(n === page
+        ? '<span class="cm-pg cur" aria-current="page">' + esc(n) + '</span>'
+        : link(n, String(n), far ? 'far' : ''));
+      last = n;
+    }
+    out.push(page < pages ? link(page + 1, nextL, 'step') : off(nextL, 'step'));
+    return out.join('');
+  }
+
+  function setPageSize(v) {
+    var n = Number(v);
+    if (PAGE_SIZES.indexOf(n) < 0 || !_curBoard) return;
+    _pageSize = n;
+    try { window.localStorage.setItem(PAGE_SIZE_KEY, String(n)); } catch (e) {}
+    // 글 수를 바꾸면 첫 쪽으로. 이미 1쪽이면 주소가 안 바뀌어 hashchange 가 없으니 직접 다시 그린다
+    var target = boardHash(_curBoard, 1);
+    if (location.hash !== target) { go(target); return; }
+    _page = 1;
+    _lastPage[_curBoard] = 1;
+    renderPostList(_curBoard);
+  }
 
   function renderPostList(boardId) {
     var b = BOARD_MAP[boardId];
     var l = document.getElementById('cmList'); if (!l) return;
-    if (!_posts.length) { l.innerHTML = '<div class="cm-empty">' + esc(ct('comm.emptyBoard', 'No posts yet. Be the first to write one.')) + '</div>'; return; }
-    l.innerHTML = _posts.map(function (p) {
+    var bar = document.getElementById('cmListBar'), pager = document.getElementById('cmPager');
+    if (!_posts.length) {
+      if (bar) bar.innerHTML = '';
+      if (pager) pager.innerHTML = '';
+      l.innerHTML = '<div class="cm-empty">' + esc(ct('comm.emptyBoard', 'No posts yet. Be the first to write one.')) + '</div>';
+      return;
+    }
+    // 고정 글은 매 쪽 맨 위 — 쪽 수 · 쪽당 글 수는 일반 글로만 센다(state 절 머리 주석)
+    var pins = [], rest = [];
+    _posts.forEach(function (p) { (p.is_pinned ? pins : rest).push(p); });
+    var pages = Math.max(1, Math.ceil(rest.length / _pageSize));
+    if (_page > pages) {
+      // 없는 쪽(글이 지워졌거나 글 수를 늘렸다) — 마지막 쪽으로 보정. 이력을 하나 더 쌓지 않는다
+      _page = pages;
+      _lastPage[boardId] = pages;
+      try { history.replaceState(null, '', boardHash(boardId, pages)); } catch (e) {}
+    }
+    var shown = pins.concat(rest.slice((_page - 1) * _pageSize, _page * _pageSize));
+    if (bar) bar.innerHTML = listBarHtml(_posts.length, pages);
+    if (pager) pager.innerHTML = pagerHtml(boardId, _page, pages);
+    l.innerHTML = shown.map(function (p) {
       // 남의 비밀글 — 서버가 제목·작성자·수치를 비워 보낸다. 열 수 없으므로 클릭을 걸지 않는다
       if (p.is_locked) {
         return '<div class="cm-row cm-locked" title="' + esc(ct('comm.lockedNote', 'Only the author and STRIX staff can open this post.')) + '">' +
@@ -786,7 +927,7 @@
 
     var html =
       '<div class="cm-bar">' +
-        '<a class="cm-back" href="#b/' + p.board + '">← ' + esc(bLabel(p.board)) + '</a>' +
+        '<a class="cm-back" href="' + esc(boardBack(p.board)) + '">← ' + esc(bLabel(p.board)) + '</a>' +
       '</div>' +
       '<article class="cm-post">' +
         '<p id="cmReadStatus" role="status" style="font-size:12px;color:var(--text-dim)" hidden></p>' +
@@ -930,8 +1071,8 @@
   // ── COMPOSE ──────────────────────────────────────────────────────────────────
   function renderNew(boardId, editPost) {
     var b = BOARD_MAP[boardId];
-    if (b.adminOnly && !isAdmin()) { go('#b/' + boardId); return; }
-    if (!requireLogin()) { go('#b/' + boardId); return; }
+    if (b.adminOnly && !isAdmin()) { go(boardBack(boardId)); return; }
+    if (!requireLogin()) { go(boardBack(boardId)); return; }
     var el = app(); if (!el) return;
     var p = editPost || {};
 
@@ -946,7 +1087,7 @@
     var prevBody = prevBodyEl ? prevBodyEl.value : null;
 
     el.innerHTML =
-      '<div class="cm-bar"><a class="cm-back" href="#b/' + boardId + '">← ' + esc(bLabel(boardId)) + '</a></div>' +
+      '<div class="cm-bar"><a class="cm-back" href="' + esc(boardBack(boardId)) + '">← ' + esc(bLabel(boardId)) + '</a></div>' +
       '<div class="cm-bhead"><span class="cm-bico">' + b.icon + '</span>' +
         '<h2 class="cm-btitle">' + esc(editPost ? ct('comm.editPost', 'Edit post') : ct('comm.newIn', 'New post in') + ' ' + bLabel(boardId)) + '</h2></div>' +
       '<div class="cm-form">' +
@@ -1201,7 +1342,7 @@
     if (cmup()) { try { await cmup().removeForPost(id); } catch (e) {} }
     var res = await window._sb.from('community_posts').delete().eq('id', id);
     if (res && res.error) { alert('Delete failed: ' + res.error.message); return; }
-    go('#b/' + (_curPost ? _curPost.board : _curBoard || 'hub'));
+    go(boardBack(_curPost ? _curPost.board : _curBoard));
   }
 
   function edit(id) {
@@ -1263,7 +1404,7 @@
     if (cmup()) cmup().discard('post');
     _editingPostId = null;
     _composeKey = null;
-    go('#b/' + boardId);
+    go(boardBack(boardId));
   }
   function pickImage(scope) { if (cmup()) cmup().pick(scope, 'image'); }
   function pickFile(scope) { if (cmup()) cmup().pick(scope, 'file'); }
@@ -1433,7 +1574,7 @@
     editComment: editComment, cancelEditComment: cancelEditComment, saveComment: saveComment,
     adminSave: adminSave, pin: pin, hide: hide,
     cancelNew: cancelNew, pickImage: pickImage, pickFile: pickFile,
-    dropFile: dropFile, sweep: sweep,
+    dropFile: dropFile, sweep: sweep, setPageSize: setPageSize,
     // pure function — exported so the XSS regression harness can exercise the
     // real renderer instead of a copy that could drift from it
     renderBody: renderBody
@@ -1459,6 +1600,9 @@
         }
         if (h !== prevHash && prevHash.indexOf('p/') === 0) { u.discard('comment'); u.discard('reply'); }
       }
+      // 같은 게시판 목록 안에서 쪽만 바뀌었다 — renderBoard 가 다시 받지 않고 쪽만 바꾼다
+      var lb = boardListHash(h);
+      _softNav = !!lb && lb === boardListHash(prevHash);
       prevHash = h;
       route();
     });

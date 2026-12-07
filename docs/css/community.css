@@ -72,6 +72,27 @@
 .cm-replied { color: var(--accent); }
 .cm-hidden { color: var(--coral); }
 
+/* ── 목록 페이지 나누기 (전체 수 · 쪽당 글 수 · 쪽 번호) ─────────────────────── */
+.cm-bhead { scroll-margin-top: 80px; }
+.cm-listbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-3); color: var(--text-dim); font-size: var(--fs-cap); }
+.cm-listbar:empty, .cm-pager:empty { display: none; }
+.cm-ltotal { color: var(--text-soft); }
+.cm-psize { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.cm-psize select { font-family: var(--font-ui); font-size: var(--fs-cap); color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--r-sm); padding: 4px 8px; cursor: pointer; }
+.cm-psize select:focus { outline: none; border-color: var(--border-accent); }
+.cm-pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: var(--sp-5); }
+.cm-pg {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-width: 34px; height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--r-sm);
+  color: var(--text-soft); font-family: var(--font-mono); font-size: var(--fs-cap); text-decoration: none; white-space: nowrap;
+}
+a.cm-pg:hover { background: var(--surface-2); color: var(--text-strong); border-color: var(--border-strong); }
+.cm-pg.cur { color: var(--accent); border-color: var(--border-accent); background: var(--accent-soft); font-weight: var(--fw-sb); }
+.cm-pg.step { font-family: var(--font-ui); }
+.cm-pg.off { opacity: .4; cursor: default; }
+.cm-pg.gap { border-color: transparent; min-width: 18px; padding: 0; }
+.cm-pg.mgap { display: none; }
+
 /* ── badges (status) ───────────────────────────────────────────────────────── */
 .cm-badge { display: inline-block; font-size: 11px; font-weight: var(--fw-sb); padding: 1px 8px; border-radius: var(--r-pill); border: 1px solid var(--border-strong); color: var(--text-soft); }
 .st-open, .st-proposed     { color: var(--accent); border-color: rgb(var(--accent-rgb) / 0.4); background: rgb(var(--accent-rgb) / 0.08); }
@@ -266,5 +287,9 @@ textarea.cm-drop { border-color: var(--border-accent) !important; background: va
   .cm-grid { grid-template-columns: 1fr; }
   .cm-rstat { display: none; }
   .cm-file-n { max-width: 180px; }
+  .cm-pager { gap: 4px; }
+  .cm-pg { min-width: 32px; height: 32px; padding: 0 8px; }
+  .cm-pg.far { display: none; }   /* 좁은 폭 — 현재 ±1 쪽만(±2 는 숨긴다) */
+  .cm-pg.mgap { display: inline-flex; }
   .cm-atthint, .cm-attbar { display: none; }
 }
