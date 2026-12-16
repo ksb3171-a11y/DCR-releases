@@ -559,6 +559,9 @@
 
   function bindEvents(s, ta) {
     ta.addEventListener('paste', function (e) {
+      // community.js 의 서식 있는 붙여넣기(cmPaste.js)가 먼저(캡처 단계) 맡았다 — Word · Excel 은 글과 함께
+      // 선택 영역의 그림도 클립보드에 싣는데, 글이 있으면 글이 이긴다(community_editor_devplan.md §7)
+      if (e.defaultPrevented) return
       var files = filesFromPaste(e)
       if (!files.length) return           // plain text paste must still work
       e.preventDefault()

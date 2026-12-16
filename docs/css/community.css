@@ -278,6 +278,12 @@ mark[class^="cm-hl-"] { color: #1a1a1a; border-radius: 2px; padding: 0 1px; }
 .cm-preview { display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--r-sm); color: var(--text); font-size: var(--fs-sm); line-height: var(--lh-body); word-break: break-word; overflow: auto; }
 .cm-preview[hidden], .cm-fl textarea[hidden], .cm-cnew textarea[hidden], .cm-cedit textarea[hidden] { display: none; }
 .cm-preview-empty { color: var(--text-dim); }
+.cm-fmt-html { font-family: var(--font-mono); font-size: var(--fs-cap); }
+/* 서식 있는 붙여넣기 안내 줄(community_editor_devplan.md §7) */
+.cm-pastenote { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: 4px; padding: 4px 8px; background: var(--surface-3); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text-soft); font-size: var(--fs-cap); }
+.cm-pastenote > span { flex: 1 1 auto; }
+.cm-pastenote-x { min-width: 22px; height: 22px; padding: 0; color: var(--text-dim); background: transparent; border: none; cursor: pointer; font-size: var(--fs-sm); }
+.cm-pastenote-x:hover { color: var(--text-strong); }
 
 textarea.cm-drop { border-color: var(--border-accent) !important; background: var(--accent-soft) !important; }
 

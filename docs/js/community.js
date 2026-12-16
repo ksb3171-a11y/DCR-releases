@@ -329,7 +329,9 @@
     { id: 'quote', label: '❝', en: 'Quote' },
     { id: 'code', label: '</>', en: 'Code' },
     { id: 'link', label: '🔗', en: 'Link' },
-    { id: 'hr', label: '―', en: 'Divider' }
+    { id: 'hr', label: '―', en: 'Divider' },
+    // 고른 HTML 코드(고른 것이 없으면 칸 전체)를 게시판 표식으로 바꾼다 — cmPaste.js · Ctrl+Z 로 되돌린다
+    { id: 'html', label: 'HTML', en: 'Convert HTML code to formatting' }
   ];
   var FMT_TARGETS = { cmNewBody: 1, cmCommentBody: 1, cmEditCommentBody: 1, cmReply: 1 };
   // 업로드 세션(cmUpload)이 붙은 칸만 🖼·📎 를 단다 — 댓글 수정 칸은 업로드가 없다.
@@ -458,6 +460,134 @@
     else if (id === 'code') fmtCode(ta);
     else if (id === 'link') fmtLink(ta);
     else if (id === 'hr') fmtHr(ta);
+    else if (id === 'html') fmtHtml(ta);
+  }
+
+  // ── 서식 있는 붙여넣기 (cmPaste.js · community_editor_devplan.md §7) ──────────
+  //  Word · 웹 · Google Docs · Excel 에서 복사한 HTML 을 게시판 표식으로 바꿔 넣는다. 저장값은 여전히 일반 텍스트이고,
+  //  화면에는 지금처럼 renderBody(전부 이스케이프 → 정해진 표식만 태그)로만 그려진다. 안내 줄은 DOM 으로 조립한다.
+  function cmpaste() { return window.STRIX_CMPASTE || null; }
+  // 커서가 ``` 코드 블록 안인가 — 그 안에는 언제나 일반 글로 붙인다
+  function insideFence(v, a) { return ((v.slice(0, a).match(/^```/gm) || []).length % 2) === 1; }
+  function clipHasFiles(dt) {
+    var items = dt.items ? Array.prototype.slice.call(dt.items) : [];
+    return items.some(function (i) { return i.kind === 'file'; }) || !!(dt.files && dt.files.length);
+  }
+  // 블록 표식(제목 · 목록 · 표 · 코드 …)이 줄 중간에 붙지 않게 앞뒤에 줄바꿈을 더한다
+  function padBlock(v, a, b, s) {
+    if (!/\n/.test(s) && !/^(#{1,3} |[-*] |\d{1,3}[.)] |> |---|\||\{(?:center|right)\}|```)/.test(s)) return s;
+    return (a > 0 && v.charAt(a - 1) !== '\n' ? '\n' : '') + s + (b < v.length && v.charAt(b) !== '\n' ? '\n' : '');
+  }
+  // 칸의 글자 수 상한(maxlength) — 프로그램으로 넣으면 브라우저가 자르지 않으므로 직접 막는다
+  function overLimit(ta, a, b, s) {
+    var max = ta.maxLength;
+    return max > 0 && ta.value.length - (b - a) + s.length > max ? max : 0;
+  }
+
+  function pasteNoteClear(ta) {
+    var old = ta.parentNode && ta.parentNode.querySelector('.cm-pastenote[data-note-for="' + ta.id + '"]');
+    if (old) old.parentNode.removeChild(old);
+  }
+  // msgs = 안내 문장들 · act = { label, run } (선택)
+  function pasteNote(ta, msgs, act) {
+    pasteNoteClear(ta);
+    if (!ta.parentNode) return;
+    var box = document.createElement('div');
+    box.className = 'cm-pastenote';
+    box.setAttribute('data-note-for', ta.id);
+    box.setAttribute('role', 'status');
+    var txt = document.createElement('span');
+    txt.textContent = msgs.filter(Boolean).join(' ');
+    box.appendChild(txt);
+    if (act) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cm-link';
+      btn.textContent = act.label;
+      btn.addEventListener('click', function () { pasteNoteClear(ta); act.run(); });
+      box.appendChild(btn);
+    }
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'cm-pastenote-x';
+    x.textContent = '×';
+    x.title = ct('comm.paste.close', 'Close');
+    x.setAttribute('aria-label', x.title);
+    x.addEventListener('click', function () { pasteNoteClear(ta); });
+    box.appendChild(x);
+    var prev = ta.parentNode.querySelector('.cm-preview[data-preview-for="' + ta.id + '"]');
+    var after = prev && prev.parentNode === ta.parentNode ? prev : ta;
+    ta.parentNode.insertBefore(box, after.nextSibling);
+  }
+  function imgSkippedMsg(n) {
+    return n > 0 ? ctf('comm.paste.imgSkipped', '{n} picture(s) were left out — paste or drop pictures separately.', { n: n }) : '';
+  }
+
+  function onRichPaste(e) {
+    var ta = e.target;
+    if (!ta || ta.tagName !== 'TEXTAREA' || !FMT_TARGETS[ta.id] || ta.disabled || ta.readOnly) return;
+    pasteNoteClear(ta);                                  // 지난 붙여넣기의 안내는 새 붙여넣기에서 걷는다
+    var dt = e.clipboardData, P = cmpaste();
+    if (!dt || !P || e.defaultPrevented) return;
+    var html = dt.getData('text/html');
+    if (!html) return;                                   // 일반 글 · 캡처 그림 → 브라우저 · cmUpload 그대로
+    var plain = String(dt.getData('text/plain') || '').replace(/\r\n?/g, '\n');
+    var files = clipHasFiles(dt);
+    var v = ta.value, a = ta.selectionStart, b = ta.selectionEnd;
+    var r = null;
+    try { r = P.fromHtml(html, { imagePrefix: imgPrefix() }); } catch (err) { r = null; }
+    if (!r) return;
+    var out, converted = false;
+    if (insideFence(v, a)) {
+      if (!files || !plain) return;                      // 코드 블록 안 — 글만(Word 의 선택 영역 그림은 올리지 않는다)
+      out = plain;
+    } else if (r.code) {
+      var code = (plain || r.text).replace(/\n+$/, '');
+      if (!code.trim()) return;
+      if (code.indexOf('\n') < 0 || /^```/m.test(code)) {
+        if (!files) return;                              // 한 줄짜리 코드 · 이미 울타리가 있는 코드 = 일반 글
+        out = code;
+      } else { out = '```\n' + code + '\n```'; converted = true; }
+    } else if (!r.text.trim()) {
+      return;                                            // 그림만 있는 HTML(브라우저 「이미지 복사」) → cmUpload 가 올린다
+    } else if (!r.marked) {
+      if (!files) return;                                // 서식이 없다 — 브라우저의 일반 붙여넣기(실행 취소 그대로)
+      out = plain || r.text;
+    } else { out = r.text; converted = true; }
+    e.preventDefault();
+    if (converted) out = padBlock(v, a, b, out);
+    var max = overLimit(ta, a, b, out);
+    if (max) { pasteNote(ta, [ctf('comm.paste.tooLong', 'Not pasted — the result would exceed {max} characters.', { max: max })]); return; }
+    fmtReplace(ta, a, b, out, out.length, out.length);
+    if (!converted) { pasteNoteClear(ta); return; }
+    var at = a, put = out, alt = plain && plain !== out ? plain : '';
+    pasteNote(ta, [ct('comm.paste.done', 'Pasted with formatting.'), imgSkippedMsg(r.skippedImages)], alt ? {
+      label: ct('comm.paste.plain', 'Paste as plain text'),
+      run: function () {
+        // 그사이 칸이 바뀌었으면(편집 · 다른 붙여넣기) 엉뚱한 곳을 덮지 않는다
+        if (ta.value.slice(at, at + put.length) !== put) return;
+        if (overLimit(ta, at, at + put.length, alt)) return;
+        fmtReplace(ta, at, at + put.length, alt, alt.length, alt.length);
+      }
+    } : null);
+  }
+
+  // 툴바 「HTML」 — 글로 붙여넣은 HTML 코드(메모장 · 코드 편집기 · AI 가 만든 HTML)를 서식으로 바꾼다
+  function fmtHtml(ta) {
+    var P = cmpaste();
+    if (!P) return;
+    var v = ta.value, a = ta.selectionStart, b = ta.selectionEnd;
+    if (a === b) { a = 0; b = v.length; }
+    var src = v.slice(a, b);
+    var r = null;
+    if (P.looksLikeHtml(src)) { try { r = P.fromHtml(src, { imagePrefix: imgPrefix() }); } catch (err) { r = null; } }
+    if (!r || !r.text.trim()) { pasteNote(ta, [ct('comm.paste.htmlNone', 'No HTML code found to convert.')]); return; }
+    var out = r.code ? (/^```/m.test(r.text) ? r.text : '```\n' + r.text + '\n```') : r.text;
+    out = padBlock(v, a, b, out);
+    var max = overLimit(ta, a, b, out);
+    if (max) { pasteNote(ta, [ctf('comm.paste.tooLong', 'Not pasted — the result would exceed {max} characters.', { max: max })]); return; }
+    fmtReplace(ta, a, b, out, out.length, out.length);
+    pasteNote(ta, [ct('comm.paste.converted', 'HTML code converted to formatting. Ctrl+Z undoes it.'), imgSkippedMsg(r.skippedImages)]);
   }
 
   function fmtTogglePreview(bar, ta) {
@@ -505,6 +635,8 @@
       }
       else fmtApply(ta, f);
     });
+    // 캡처 단계 — 글쓰기 칸에 붙은 cmUpload 의 paste 보다 먼저 판정한다(그쪽은 defaultPrevented 면 물러난다)
+    el.addEventListener('paste', onRichPaste, true);
     el.addEventListener('keydown', function (e) {
       var ta = e.target;
       if (!ta || ta.tagName !== 'TEXTAREA' || !FMT_TARGETS[ta.id]) return;
