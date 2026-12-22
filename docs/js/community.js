@@ -751,6 +751,13 @@
     var parts = h.split('/');
     var soft = _softNav; _softNav = false;
     if (parts[0] === 'b' && BOARD_MAP[parts[1]]) return renderBoard(parts[1], parsePage(parts[2]), soft);
+    // The Edit screen has no hash of its own (it stays on #p/<id>), and route() also re-runs
+    // on auth changes (token refresh, tab focus) and language switches. Without this, those
+    // re-runs painted the detail view over an open Edit screen within a second or two and the
+    // typed body was lost (2026-12-22 · community_response_devplan.md §16). renderNew keeps
+    // the draft because _composeKey still names this post.
+    if (parts[0] === 'p' && parts[1] && _editingPostId === parts[1] && _curPost && _curPost.id === parts[1] &&
+        document.getElementById('cmNewBody')) return renderNew(_curPost.board, _curPost);
     if (parts[0] === 'p' && parts[1]) return renderDetail(parts[1]);
     if (parts[0] === 'new' && BOARD_MAP[parts[1]]) return renderNew(parts[1]);
     return renderHub();
